@@ -1,0 +1,293 @@
+
+> tarek-helal-portfolio@0.1.0 dev
+> next dev
+
+▲ Next.js 16.3.0 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://25.0.0.103:3000
+✓ Ready in 5.3s
+✓ Running next.config.ts took 2.4s
+Attention: Next.js now collects completely anonymous telemetry regarding usage.
+This information is used to shape Next.js' roadmap and prioritize features.
+You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
+https://nextjs.org/telemetry
+
+
+✓ Generated AGENTS.md and CLAUDE.md for AI agents. Set `agentRules: false` in next.config to disable.
+Watchpack Error (initial scan): Error: EINVAL: invalid argument, lstat 'D:\pagefile.sys'
+Watchpack Error (initial scan): Error: EINVAL: invalid argument, lstat 'D:\DumpStack.log.tmp'
+○ Compiling / ...
+⨯ [next]/internal/font/google/space_grotesk_4f9f433b.module.css:16:8
+Error: Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  [90m14 |[0m   font-weight: [35m300[0m [35m700[0m;
+  [90m15 |[0m   font-display: swap;
+[31m[1m>[0m [90m16 |[0m   src: url(@vercel/turbopack-next/internal/font/google/font?{%[35m22[0murl%[35m22[0m:%[35m22[0mhttps:[90m//fonts.gs...[0m
+  [90m   |[0m        [31m[1m^[0m
+  [90m17 |[0m   unicode-range: [33mU[0m+[35m0100[0m-[35m02[0m[33mBA[0m, [33mU[0m+[35m02[0m[33mBD[0m-[35m02[0m[33mC5[0m, [33mU[0m+[35m02[0m[33mC7[0m-[35m02[0m[33mCC[0m, [33mU[0m+[35m02[0m[33mCE[0m-[35m02[0m[33mD7[0m, [33mU[0m+[35m02[0m[33mDD[0m-[35m02[0m[33mFF[0m, [33mU[0m+[35m0304[0m, [33m.[0m.[35m.[0m
+  [90m18 |[0m }
+  [90m19 |[0m [90m/* latin */[0m
+
+Import map: Resolved by import map
+
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/space_grotesk_4f9f433b.module.css
+    [next]/internal/font/google/space_grotesk_4f9f433b.js
+    ./src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⚠ [next]/internal/font/google/28868e710e86be81-s.woff2
+Warning: Error while requesting resource
+Connection timed out when requesting https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2
+
+
+ GET / 500 in 18.2s (next.js: 18.0s, application-code: 122ms)
+⨯ [next]/internal/font/google/space_grotesk_4f9f433b.module.css:16:8
+Error: Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  [90m14 |[0m   font-weight: [35m300[0m [35m700[0m;
+  [90m15 |[0m   font-display: swap;
+[31m[1m>[0m [90m16 |[0m   src: url(@vercel/turbopack-next/internal/font/google/font?{%[35m22[0murl%[35m22[0m:%[35m22[0mhttps:[90m//fonts.gs...[0m
+  [90m   |[0m        [31m[1m^[0m
+  [90m17 |[0m   unicode-range: [33mU[0m+[35m0100[0m-[35m02[0m[33mBA[0m, [33mU[0m+[35m02[0m[33mBD[0m-[35m02[0m[33mC5[0m, [33mU[0m+[35m02[0m[33mC7[0m-[35m02[0m[33mCC[0m, [33mU[0m+[35m02[0m[33mCE[0m-[35m02[0m[33mD7[0m, [33mU[0m+[35m02[0m[33mDD[0m-[35m02[0m[33mFF[0m, [33mU[0m+[35m0304[0m, [33m.[0m.[35m.[0m
+  [90m18 |[0m }
+  [90m19 |[0m [90m/* latin */[0m
+
+Import map: Resolved by import map
+
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/space_grotesk_4f9f433b.module.css
+    [next]/internal/font/google/space_grotesk_4f9f433b.js
+    ./src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⚠ [next]/internal/font/google/28868e710e86be81-s.woff2
+Warning: Error while requesting resource
+Connection timed out when requesting https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2
+
+
+ GET / 500 in 26ms (next.js: 18ms, application-code: 8ms)
+⨯ [next]/internal/font/google/space_grotesk_4f9f433b.module.css:16:8
+Error: Module not found: Can't resolve '@vercel/turbopack-next/internal/font/google/font'
+  [90m14 |[0m   font-weight: [35m300[0m [35m700[0m;
+  [90m15 |[0m   font-display: swap;
+[31m[1m>[0m [90m16 |[0m   src: url(@vercel/turbopack-next/internal/font/google/font?{%[35m22[0murl%[35m22[0m:%[35m22[0mhttps:[90m//fonts.gs...[0m
+  [90m   |[0m        [31m[1m^[0m
+  [90m17 |[0m   unicode-range: [33mU[0m+[35m0100[0m-[35m02[0m[33mBA[0m, [33mU[0m+[35m02[0m[33mBD[0m-[35m02[0m[33mC5[0m, [33mU[0m+[35m02[0m[33mC7[0m-[35m02[0m[33mCC[0m, [33mU[0m+[35m02[0m[33mCE[0m-[35m02[0m[33mD7[0m, [33mU[0m+[35m02[0m[33mDD[0m-[35m02[0m[33mFF[0m, [33mU[0m+[35m0304[0m, [33m.[0m.[35m.[0m
+  [90m18 |[0m }
+  [90m19 |[0m [90m/* latin */[0m
+
+Import map: Resolved by import map
+
+
+Import trace:
+  Server Component:
+    [next]/internal/font/google/space_grotesk_4f9f433b.module.css
+    [next]/internal/font/google/space_grotesk_4f9f433b.js
+    ./src/app/layout.tsx
+
+https://nextjs.org/docs/messages/module-not-found
+
+
+⚠ [next]/internal/font/google/28868e710e86be81-s.woff2
+Warning: Error while requesting resource
+Connection timed out when requesting https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C_k3HqUtEw.woff2
+
+
+ GET / 500 in 21ms (next.js: 13ms, application-code: 8ms)
+✓ Compiled in 107ms
+ GET / 200 in 454ms (next.js: 301ms, application-code: 153ms)
+ GET / 200 in 72ms (next.js: 19ms, application-code: 53ms)
+ GET / 200 in 57ms (next.js: 9ms, application-code: 47ms)
+ GET / 200 in 57ms (next.js: 11ms, application-code: 46ms)
+⨯ ./src/components/Contact.tsx:4:1
+Error: Export Github doesn't exist in target module
+  [90m2 |[0m
+  [90m3 |[0m [36mimport[0m dynamic [36mfrom[0m [32m"next/dynamic"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mGithub[0m, [33mLinkedin[0m, [33mMail[0m, [33mPhone[0m, [33mArrowUpRight[0m } [36mfrom[0m [32m"lucide-react"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [33mRevealText[0m [36mfrom[0m [32m"./RevealText"[0m;
+  [90m6 |[0m [36mimport[0m [33mMagneticButton[0m [36mfrom[0m [32m"./MagneticButton"[0m;
+  [90m7 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/Contact.tsx
+    ./src/app/page.tsx
+
+
+
+./src/components/Contact.tsx:4:1
+Error: Export Github doesn't exist in target module
+  [90m2 |[0m
+  [90m3 |[0m [36mimport[0m dynamic [36mfrom[0m [32m"next/dynamic"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mGithub[0m, [33mLinkedin[0m, [33mMail[0m, [33mPhone[0m, [33mArrowUpRight[0m } [36mfrom[0m [32m"lucide-react"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [33mRevealText[0m [36mfrom[0m [32m"./RevealText"[0m;
+  [90m6 |[0m [36mimport[0m [33mMagneticButton[0m [36mfrom[0m [32m"./MagneticButton"[0m;
+  [90m7 |[0m
+
+The export Github was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Gift?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/Contact.tsx
+    ./src/app/page.tsx
+
+
+
+./src/components/Contact.tsx:4:1
+Error: Export Linkedin doesn't exist in target module
+  [90m2 |[0m
+  [90m3 |[0m [36mimport[0m dynamic [36mfrom[0m [32m"next/dynamic"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mGithub[0m, [33mLinkedin[0m, [33mMail[0m, [33mPhone[0m, [33mArrowUpRight[0m } [36mfrom[0m [32m"lucide-react"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [33mRevealText[0m [36mfrom[0m [32m"./RevealText"[0m;
+  [90m6 |[0m [36mimport[0m [33mMagneticButton[0m [36mfrom[0m [32m"./MagneticButton"[0m;
+  [90m7 |[0m
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-client] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/Contact.tsx
+    ./src/app/page.tsx
+
+
+
+./src/components/Contact.tsx:4:1
+Error: Export Linkedin doesn't exist in target module
+  [90m2 |[0m
+  [90m3 |[0m [36mimport[0m dynamic [36mfrom[0m [32m"next/dynamic"[0m;
+[31m[1m>[0m [90m4 |[0m [36mimport[0m { [33mGithub[0m, [33mLinkedin[0m, [33mMail[0m, [33mPhone[0m, [33mArrowUpRight[0m } [36mfrom[0m [32m"lucide-react"[0m;
+  [90m  |[0m [31m[1m^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^[0m
+  [90m5 |[0m [36mimport[0m [33mRevealText[0m [36mfrom[0m [32m"./RevealText"[0m;
+  [90m6 |[0m [36mimport[0m [33mMagneticButton[0m [36mfrom[0m [32m"./MagneticButton"[0m;
+  [90m7 |[0m
+
+The export Linkedin was not found in module [project]/node_modules/lucide-react/dist/esm/lucide-react.mjs [app-ssr] (ecmascript).
+Did you mean to import Link?
+All exports of the module are statically known (It doesn't have dynamic exports). So it's known statically that the requested export doesn't exist.
+
+Import trace:
+  Server Component:
+    ./src/components/Contact.tsx
+    ./src/app/page.tsx
+
+
+ GET / 500 in 41ms (next.js: 31ms, application-code: 10ms)
+ GET / 200 in 63ms (next.js: 11ms, application-code: 52ms)
+ GET / 200 in 60ms (next.js: 10ms, application-code: 50ms)
+ GET / 200 in 127ms (next.js: 14ms, application-code: 113ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 599ms (next.js: 77ms, application-code: 522ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+✓ Compiled in 90ms
+✓ Compiled in 266ms
+ GET / 200 in 93ms (next.js: 27ms, application-code: 66ms)
+ GET / 200 in 71ms (next.js: 7ms, application-code: 64ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 312ms (next.js: 52ms, application-code: 261ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+✓ Compiled in 93ms
+ GET / 200 in 48ms (next.js: 16ms, application-code: 32ms)
+✓ Compiled in 134ms
+✓ Compiled in 46ms
+✓ Compiled in 70ms
+✓ Compiled in 67ms
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+✓ Compiled in 237ms
+ GET / 200 in 47ms (next.js: 18ms, application-code: 29ms)
+ GET / 200 in 47ms (next.js: 19ms, application-code: 28ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+✓ Compiled in 73ms
+ GET / 200 in 123ms (next.js: 10ms, application-code: 113ms)
+ GET / 200 in 66ms (next.js: 18ms, application-code: 48ms)
+ GET / 200 in 70ms (next.js: 6ms, application-code: 64ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 289ms (next.js: 56ms, application-code: 232ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 1181ms (next.js: 243ms, application-code: 938ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+✓ Compiled in 959ms
+✓ Compiled in 374ms
+✓ Compiled in 424ms
+✓ Compiled in 384ms
+✓ Compiled in 211ms
+ GET / 200 in 246ms (next.js: 151ms, application-code: 95ms)
+✓ Compiled in 245ms
+ GET / 200 in 134ms (next.js: 40ms, application-code: 94ms)
+ GET / 200 in 304ms (next.js: 22ms, application-code: 283ms)
+✓ Compiled in 375ms
+ GET / 200 in 54ms (next.js: 19ms, application-code: 35ms)
+✓ Compiled in 183ms
+ GET / 200 in 77ms (next.js: 27ms, application-code: 50ms)
+ GET / 200 in 121ms (next.js: 22ms, application-code: 99ms)
+ GET / 200 in 369ms (next.js: 31ms, application-code: 338ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+✓ Compiled in 135ms
+✓ Compiled in 244ms
+ GET / 200 in 94ms (next.js: 53ms, application-code: 41ms)
+ GET / 200 in 105ms (next.js: 13ms, application-code: 92ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+✓ Compiled in 88ms
+Each child in a list should have a unique "key" prop.
+
+Check the render method of `Timeline`. See https://react.dev/link/warning-keys for more information.
+ GET / 200 in 136ms (next.js: 15ms, application-code: 121ms)
+✓ Compiled in 90ms
+✓ Compiled in 129ms
+ GET / 200 in 66ms (next.js: 22ms, application-code: 44ms)
+ GET / 200 in 126ms (next.js: 19ms, application-code: 108ms)
+ GET / 200 in 117ms (next.js: 8ms, application-code: 109ms)
+ GET / 200 in 88ms (next.js: 8ms, application-code: 79ms)
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+✓ Compiled in 91ms
+ GET / 200 in 134ms (next.js: 8ms, application-code: 126ms)
+✓ Compiled in 86ms
+ GET / 200 in 53ms (next.js: 11ms, application-code: 42ms)
+ GET / 200 in 41ms (next.js: 10ms, application-code: 31ms)
+✓ Compiled in 68ms
+✓ Compiled in 129ms
+ GET / 200 in 44ms (next.js: 18ms, application-code: 26ms)
+✓ Compiled in 68ms
+ GET / 200 in 47ms (next.js: 11ms, application-code: 36ms)
+ GET / 200 in 33ms (next.js: 8ms, application-code: 24ms)
+✓ Compiled in 89ms
+✓ Compiled in 352ms
+⚠ Fast Refresh had to perform a full reload due to a runtime error.
+ GET / 200 in 131ms (next.js: 11ms, application-code: 120ms)
+ GET / 200 in 235ms (next.js: 10ms, application-code: 225ms)
+ GET / 200 in 216ms (next.js: 9ms, application-code: 207ms)
+ GET / 200 in 224ms (next.js: 8ms, application-code: 216ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+ GET / 200 in 397ms (next.js: 30ms, application-code: 366ms)
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.
+[browser] THREE.Clock: This module has been deprecated. Please use THREE.Timer instead.

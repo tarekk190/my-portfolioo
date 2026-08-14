@@ -1,0 +1,283 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #0a0a0a;
+  --color-bg-elevated: #131311;
+  --color-fg: #f3f3ee;
+  --color-muted: #8f8f89;
+  --color-muted-dim: #55554f;
+  --color-accent: #d9ff3f;
+  --color-accent-dim: #9fb82a;
+  --color-line: rgba(243, 243, 238, 0.1);
+  --font-display: "Avenir Next", "Segoe UI", "Helvetica Neue", ui-sans-serif,
+    system-ui, sans-serif;
+  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system,
+    "Helvetica Neue", Arial, sans-serif;
+  /* Supporting technical layer only — project/service numbers, metadata,
+     labels, category names. Never body copy. See "monospace role", Phase 3. */
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas,
+    "Liberation Mono", monospace;
+  /* Site-wide signature easing (expo-out family), already used ad hoc via
+     inline arrays in GSAP/Framer Motion calls — formalized here as a real
+     Tailwind `ease-signature` utility and CSS var for raw-CSS use. */
+  --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-bg-elevated: var(--color-bg-elevated);
+  --color-foreground: var(--color-fg);
+  --color-muted: var(--color-muted);
+  --color-muted-dim: var(--color-muted-dim);
+  --color-accent: var(--color-accent);
+  --color-accent-dim: var(--color-accent-dim);
+  --color-line: var(--color-line);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --ease-signature: var(--ease-signature);
+}
+
+html {
+  background: var(--color-bg);
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+  a,
+  button {
+    cursor: none;
+  }
+}
+
+::selection {
+  background: var(--color-accent);
+  color: #0a0a0a;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-muted-dim) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted-dim);
+}
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  animation: grain-flicker 0.4s steps(2) infinite;
+}
+
+@keyframes grain-flicker {
+  0% {
+    opacity: 0.018;
+  }
+  50% {
+    opacity: 0.032;
+  }
+  100% {
+    opacity: 0.022;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.text-outline {
+  -webkit-text-stroke: 1px var(--color-fg);
+  color: transparent;
+}
+
+/*
+ * Border language (Phase 4 foundation).
+ * Default / at-rest borders: 1px hairline, `border border-line`.
+ * Active / selected state: 1–2px accent, `border border-accent`
+ *   (or `border-2 border-accent` where more emphasis is warranted).
+ * Prefer directional borders (border-t / border-b) and the .bracket-frame
+ * motif below over fully boxed cards. Avoid drop-shadows; where depth is
+ * needed, use a thin accent outline-glow instead (see .bracket-frame).
+ * Both `border-line` and `border-accent` are already valid Tailwind
+ * utilities via the token mapping above — no extra classes needed for
+ * the base cases.
+ */
+
+/*
+ * Inspector / corner-bracket motif (Phase 4 foundation).
+ * The site's one recurring signature transition: four small accent-colored
+ * corner brackets framing an element. Pure CSS, single pseudo-element,
+ * no extra DOM. Not yet wired into any section — later phases opt in by
+ * adding the "bracket-frame" class and toggling data-bracket.
+ *
+ * States:
+ *   rest    — invisible (opacity 0)
+ *   hover   — brackets fade in (also triggered by [data-bracket="active"])
+ *   flash   — brief entrance animation via [data-bracket="flash"]
+ * Reduced motion is handled by the existing global rule below, which
+ * collapses the flash animation to a near-instant cut.
+ */
+.bracket-frame {
+  position: relative;
+}
+
+.bracket-frame::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-signature);
+  background-repeat: no-repeat;
+  background-image: linear-gradient(var(--color-accent), var(--color-accent)),
+    linear-gradient(var(--color-accent), var(--color-accent)),
+    linear-gradient(var(--color-accent), var(--color-accent)),
+    linear-gradient(var(--color-accent), var(--color-accent)),
+    linear-gradient(var(--color-accent), var(--color-accent)),
+    linear-gradient(var(--color-accent), var(--color-accent)),
+    linear-gradient(var(--color-accent), var(--color-accent)),
+    linear-gradient(var(--color-accent), var(--color-accent));
+  background-size:
+    1.5px 10px, 10px 1.5px,
+    1.5px 10px, 10px 1.5px,
+    1.5px 10px, 10px 1.5px,
+    1.5px 10px, 10px 1.5px;
+  background-position:
+    top left, top left,
+    top right, top right,
+    bottom left, bottom left,
+    bottom right, bottom right;
+}
+
+.bracket-frame:hover::before,
+.bracket-frame[data-bracket="active"]::before {
+  opacity: 1;
+}
+
+.bracket-frame[data-bracket="flash"]::before {
+  animation: bracket-flash 400ms var(--ease-signature) forwards;
+}
+
+@keyframes bracket-flash {
+  0% {
+    opacity: 0;
+    inset: -2px;
+  }
+  40% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    inset: -6px;
+  }
+}
+
+@keyframes marquee-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.15;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+@keyframes neon-pulse {
+  0%,
+  100% {
+    opacity: 0.85;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 1;
+    filter: brightness(1.25);
+  }
+}
+
+@keyframes crt-flicker {
+  0%,
+  19%,
+  21%,
+  100% {
+    opacity: 1;
+  }
+  20% {
+    opacity: 0.82;
+  }
+  55% {
+    opacity: 0.97;
+  }
+}
+
+@keyframes scanline-move {
+  0% {
+    background-position-y: 0;
+  }
+  100% {
+    background-position-y: 40px;
+  }
+}
+
+@keyframes blob-float {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(14px, -20px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
