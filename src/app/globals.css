@@ -21,6 +21,10 @@
      inline arrays in GSAP/Framer Motion calls — formalized here as a real
      Tailwind `ease-signature` utility and CSS var for raw-CSS use. */
   --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Fixed Navbar's real rendered height (py-5 padding + the 44px menu
+     button) — the single source of truth for keeping content clear of it,
+     see `scroll-padding-top` below. */
+  --navbar-height: 84px;
 }
 
 @theme inline {
@@ -41,6 +45,12 @@
 html {
   background: var(--color-bg);
   color-scheme: dark;
+  /* Global content-safe-area under the fixed Navbar: any anchor-jump
+     (URL fragment, Lenis scrollTo, browser back/forward) lands with this
+     much clearance instead of tucking the target under the header. Pure
+     scroll-snapping metadata — doesn't shift layout or affect GSAP/Lenis
+     scroll-position math. */
+  scroll-padding-top: var(--navbar-height);
 }
 
 body {
@@ -269,6 +279,87 @@ body {
   50% {
     transform: translate(14px, -20px);
   }
+}
+
+@keyframes phone-float {
+  0%,
+  100% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(6px);
+  }
+}
+
+/* Hero ambient particles — stardust motes that rise and fade in one
+   direction (not a round-trip drift), per-particle amount set via
+   --drift-x/--drift-y/--particle-peak-opacity custom properties so one
+   keyframe serves every particle instance. See HeroParticles.tsx. */
+@keyframes particle-drift {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: var(--particle-peak-opacity, 0.6);
+  }
+  100% {
+    transform: translate(var(--drift-x, 6px), var(--drift-y, -32px));
+    opacity: 0;
+  }
+}
+
+/* Hero portrait underlight — slow, low-amplitude opacity breathing shared
+   by the three uplight layers (core/main/atmospheric, see HeroPortrait.tsx).
+   Each layer applies this with its own duration/delay so they never read as
+   one synchronized pulse. Deliberately opacity-only and subtle (0.85→1) —
+   this is meant to feel alive, not like an obvious animation. */
+@keyframes uplight-breathe {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Hero background grid — barely-there opacity breathing, see Hero.tsx. */
+@keyframes grid-breathe {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Hero name shimmer — a bright band sweeping across the existing
+   white/lime name typography via animated background-position. Reduced
+   motion collapses it to a static gradient via the global rule below. See
+   Hero.tsx nameLine1Ref/nameLine2Ref. */
+@keyframes text-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: -200% 50%;
+  }
+}
+
+.text-shimmer {
+  background-image: linear-gradient(
+    110deg,
+    #f3f3ee 0%,
+    #f3f3ee 40%,
+    #d9ff3f 50%,
+    #f3f3ee 60%,
+    #f3f3ee 100%
+  );
+  background-size: 250% 100%;
+  animation: text-shimmer 6s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

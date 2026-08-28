@@ -1,4 +1,4 @@
-export interface Service {
+export interface WhatIDoSection {
   id: string;
   number: string;
   title: string;
@@ -6,29 +6,55 @@ export interface Service {
   tech: string[];
 }
 
-export const services: Service[] = [
+export const whatIDoSections: WhatIDoSection[] = [
   {
-    id: "frontend-development",
+    id: "web-development",
     number: "01",
-    title: "Frontend Development",
+    title: "Web Development",
     description:
-      "React, Next.js, JavaScript and TypeScript focused frontend development with responsive, clean interfaces.",
-    tech: ["React.js", "Next.js", "JavaScript", "TypeScript"],
+      "I build production-ready web applications with React, Next.js, and TypeScript — focused on scalable architecture, responsive interfaces, reliable API integrations, and clean code that stays maintainable as a product grows.",
+    tech: [
+      "React",
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "GSAP",
+      "Framer Motion",
+      "Zustand / Redux",
+      "Formik / Yup / Zod",
+    ],
   },
   {
-    id: "modern-web-applications",
+    id: "flutter-development",
     number: "02",
-    title: "Modern Web Applications",
+    title: "Flutter Development",
     description:
-      "Modern web applications using React/Next.js, state management, API integration and scalable frontend architecture.",
-    tech: ["Redux", "Zustand", "REST API", "React Query"],
+      "I build cross-platform mobile applications with Flutter, focused on clean architecture, responsive interfaces, and reliable state management — with solid API and Firebase integrations behind production-ready experiences on both Android and iOS.",
+    tech: [
+      "Flutter",
+      "Dart",
+      "Firebase",
+      "REST API",
+      "BLoC / Cubit",
+      "Clean Architecture",
+      "Firestore",
+    ],
   },
   {
-    id: "ui-performance-api",
+    id: "advanced-solutions",
     number: "03",
-    title: "UI, Performance & API Integration",
+    title: "Advanced Solutions",
     description:
-      "Responsive UI, clean UX, performance-conscious implementation and reliable REST/API integration.",
-    tech: ["Responsive Design", "Tailwind CSS", "MUI", "REST API"],
+      "I turn complex product requirements into reliable, scalable systems — backend integrations, real-time data, authentication, and performance-critical application logic. The focus stays practical: solutions that are maintainable and built to grow.",
+    tech: [
+      "API Integration",
+      "Firebase",
+      "Authentication",
+      "Real-time Data",
+      "Performance",
+      "Scalable Architecture",
+      "Debugging",
+      "System Design",
+    ],
   },
 ];

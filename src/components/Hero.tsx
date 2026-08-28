@@ -1,55 +1,108 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { useReducedMotion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useReducedMotion, useTransform } from "framer-motion";
+import { ArrowDown, ArrowUpRight, Mail } from "lucide-react";
 import { gsap } from "@/lib/gsap";
 import { useReady } from "@/lib/ready-context";
 import { useIsMobile } from "@/lib/useIsMobile";
+import { useLenis } from "@/lib/lenis-context";
+import { useHeroPointer } from "@/hooks/useHeroPointer";
 import MagneticButton from "./MagneticButton";
-import HeroBackground from "./HeroBackground";
+import HeroPortrait from "./HeroPortrait";
+import HeroOrbitSystem from "./HeroOrbitSystem";
+import HeroParticles from "./HeroParticles";
+import HeroMouseGlow from "./HeroMouseGlow";
+import HeroFloatingCards from "./HeroFloatingCards";
+import { type SocialLink } from "./SocialDock";
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from "./icons";
 
-const SOCIAL_LINKS = [
+const HERO_STATS = [
+  { value: 4, prefix: "+", suffix: "", label: "Years Experience" },
+  { value: 15, prefix: "+", suffix: "", label: "Projects Built" },
+  { value: 100, prefix: "", suffix: "%", label: "Client Satisfaction" },
+];
+
+// Standard GSAP number-counter recipe — tween a plain object and write the
+// rounded value into the DOM node directly via onUpdate, rather than
+// tweening `textContent` itself (not natively interpolable).
+function animateCounter(el: HTMLElement | null, target: number, duration: number) {
+  if (!el) return;
+  const counter = { value: 0 };
+  gsap.to(counter, {
+    value: target,
+    duration,
+    ease: "power1.out",
+    onUpdate: () => {
+      el.textContent = Math.round(counter.value).toString();
+    },
+  });
+}
+
+const SOCIAL_LINKS: SocialLink[] = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/tarek-helal1",
     icon: LinkedinIcon,
+    description: "Professional network",
   },
-  { label: "GitHub", href: "https://github.com/tarekk190", icon: GithubIcon },
-  { label: "WhatsApp", href: "https://wa.me/201211188849", icon: WhatsappIcon },
+  {
+    label: "GitHub",
+    href: "https://github.com/tarekk190",
+    icon: GithubIcon,
+    description: "Code & projects",
+  },
+  {
+    label: "WhatsApp",
+    href: "https://wa.me/201211188849",
+    icon: WhatsappIcon,
+    description: "Quick chat",
+  },
+  {
+    label: "Email",
+    href: "mailto:tatrkhelal@gmail.com",
+    icon: Mail,
+    description: "Direct message",
+  },
 ];
-
-// No verified CV asset exists in the project yet (see Phase 2/5 notes).
-// Flip this to the real path (e.g. "/resume.pdf") once the file is added
-// to public/ — the CTA below renders a clearly inert state until then,
-// never a dead link.
-const CV_PATH: string | null = null;
 
 export default function Hero() {
   const ready = useReady();
   const isMobile = useIsMobile();
   const prefersReducedMotion = useReducedMotion();
+  const lenis = useLenis();
 
-  const badgeRef = useRef<HTMLDivElement>(null);
-  const locationRef = useRef<HTMLDivElement>(null);
+  const [contactOpen, setContactOpen] = useState(false);
+  const talkButtonRef = useRef<HTMLButtonElement>(null);
+
+  const statusRef = useRef<HTMLDivElement>(null);
+  const eyebrowRef = useRef<HTMLParagraphElement>(null);
   const nameLine1Ref = useRef<HTMLSpanElement>(null);
   const nameLine2Ref = useRef<HTMLSpanElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
-  const contactRef = useRef<HTMLDivElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const arrowRef = useRef<SVGSVGElement>(null);
+  const heroRef = useRef<HTMLElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const counterRefs = useRef<(HTMLSpanElement | null)[]>([]);
+
+  // Single shared pointer tracker for the whole Hero's parallax layers
+  // (grid, orbit rings, particles, mouse glow, portrait tilt/translate) —
+  // one listener pair, not one per layer. Off entirely on mobile/touch.
+  const pointer = useHeroPointer(heroRef, { disabled: isMobile });
+  const gridX = useTransform(pointer.x, [-0.5, 0.5], [-4, 4]);
+  const gridY = useTransform(pointer.y, [-0.5, 0.5], [-3, 3]);
 
   // Pre-reveal state, applied as soon as the Hero mounts — independent of
   // `ready` — so nothing is visible while the Preloader curtain is still up.
   useEffect(() => {
     const fadeTargets = [
-      badgeRef.current,
-      locationRef.current,
+      statusRef.current,
+      eyebrowRef.current,
       subtitleRef.current,
       ctaRef.current,
-      contactRef.current,
+      statsRef.current,
     ].filter(Boolean) as HTMLElement[];
     const nameTargets = [nameLine1Ref.current, nameLine2Ref.current].filter(
       Boolean
@@ -68,18 +121,19 @@ export default function Hero() {
   }, [prefersReducedMotion]);
 
   // Entrance choreography — fires once the Preloader hands off via `ready`.
-  // Tight overlapping timeline (GSAP, not ScrollTrigger) mirroring the
-  // reference's confirmed stagger/overlap/easing behavior: ~0.05s stagger,
-  // later segments starting before earlier ones finish, power1/2/4 eases.
+  // Header badge and title lead; the portrait (see HeroPortrait, which
+  // animates independently off the same `ready` flag with its own internal
+  // delay) begins its slide-in/scan shortly after the title starts
+  // revealing, then the floating badges follow, then the stats roll up.
   useEffect(() => {
     if (!ready) return;
 
     const fadeTargets = [
-      badgeRef.current,
-      locationRef.current,
+      statusRef.current,
+      eyebrowRef.current,
       subtitleRef.current,
       ctaRef.current,
-      contactRef.current,
+      statsRef.current,
       scrollRef.current,
     ].filter(Boolean) as HTMLElement[];
     const nameTargets = [nameLine1Ref.current, nameLine2Ref.current].filter(
@@ -97,13 +151,13 @@ export default function Hero() {
     const scale = isMobile ? 0.75 : 1;
     const d = (seconds: number) => Number((seconds * scale).toFixed(3));
 
-    const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+    const tl = gsap.timeline({ defaults: { ease: "power2.out" }, delay: d(0.3) });
 
-    tl.to(badgeRef.current, { opacity: 1, y: 0, duration: d(0.5) })
+    tl.to(statusRef.current, { opacity: 1, y: 0, duration: d(0.5) })
       .to(
-        locationRef.current,
-        { opacity: 1, y: 0, duration: d(0.5) },
-        `<+=${d(0.05)}`
+        eyebrowRef.current,
+        { opacity: 1, y: 0, duration: d(0.45) },
+        `-=${d(0.3)}`
       )
       .to(
         nameTargets,
@@ -113,7 +167,7 @@ export default function Hero() {
           ease: "power4.inOut",
           stagger: d(0.05),
         },
-        `-=${d(0.3)}`
+        `-=${d(0.25)}`
       )
       .to(
         subtitleRef.current,
@@ -126,8 +180,18 @@ export default function Hero() {
         `-=${d(0.35)}`
       )
       .to(
-        contactRef.current,
-        { opacity: 1, y: 0, duration: d(0.5), ease: "power1.inOut" },
+        statsRef.current,
+        {
+          opacity: 1,
+          y: 0,
+          duration: d(0.5),
+          ease: "power2.inOut",
+          onStart: () => {
+            counterRefs.current.forEach((el, i) => {
+              animateCounter(el, HERO_STATS[i].value, d(1.1));
+            });
+          },
+        },
         `-=${d(0.3)}`
       )
       .to(
@@ -136,9 +200,7 @@ export default function Hero() {
         `-=${d(0.25)}`
       );
 
-    // Continuous falling-arrow loop — reproduces the reference's confirmed
-    // scrollArrowLoop keyframes (translateY -120% -> 0% (dwell) -> 120%,
-    // 3s, infinite) via GSAP percentage keyframes instead of CSS.
+    // Continuous falling-arrow loop.
     const loop = arrowRef.current
       ? gsap.to(arrowRef.current, {
           keyframes: {
@@ -159,39 +221,73 @@ export default function Hero() {
     };
   }, [ready, prefersReducedMotion, isMobile]);
 
+  const handleNavigate =
+    (href: string) => (e: React.MouseEvent<HTMLAnchorElement>) => {
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(href, { offset: -60, duration: 1.3 });
+      } else {
+        document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
   return (
     <section
       id="hero"
-      style={{ "--hero-violet": "#a78bfa" } as React.CSSProperties}
+      ref={heroRef}
       className="relative flex min-h-[100svh] flex-col overflow-hidden px-6 pb-10 pt-32 sm:px-10 sm:pt-36 lg:px-16"
     >
-      <HeroBackground />
+      {/* Perspective grid backdrop — radial mask so it radiates smoothly
+          from the center out rather than reading as a flat, uniform tile.
+          Barely-there opacity breathing + a hair of pointer parallax keep
+          it from reading as a static, printed texture. */}
+      <motion.div
+        aria-hidden="true"
+        style={{
+          x: gridX,
+          y: gridY,
+          maskImage:
+            "radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 60% 50% at 50% 50%, #000 70%, transparent 100%)",
+        }}
+        className="absolute inset-0 z-0 bg-[linear-gradient(to_right,#16a34a12_1px,transparent_1px),linear-gradient(to_bottom,#16a34a12_1px,transparent_1px)] bg-[size:4rem_4rem] motion-safe:animate-[grid-breathe_9s_ease-in-out_infinite]"
+      />
 
-      <div className="relative z-10 flex flex-1 flex-col justify-between">
-        <div className="flex items-start justify-between">
-          <div
-            ref={badgeRef}
-            className="flex items-center gap-2 font-mono text-[0.65rem] uppercase tracking-[0.15em] text-muted sm:text-xs"
-          >
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[var(--hero-violet)]" />
-            Available for Work &amp; Freelance
-          </div>
+      {!isMobile && !prefersReducedMotion && (
+        <HeroMouseGlow ready={ready} glowX={pointer.glowX} glowY={pointer.glowY} />
+      )}
 
-          <div
-            ref={locationRef}
-            className="font-mono text-[0.65rem] uppercase tracking-[0.15em] text-muted-dim sm:text-xs"
-          >
-            Alexandria, Egypt
-          </div>
+      <div className="relative z-30 flex flex-1 flex-col justify-between">
+        <div
+          ref={statusRef}
+          className="flex flex-wrap items-center gap-x-4 gap-y-1 font-mono text-[0.65rem] uppercase tracking-[0.15em] text-muted sm:text-xs"
+        >
+          <span className="flex items-center gap-2">
+            <span className="relative inline-flex h-1.5 w-1.5">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-75" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+            </span>
+            Available for Projects
+          </span>
+          <span aria-hidden="true" className="hidden h-3 w-px bg-line sm:block" />
+          <span className="text-muted-dim">Based in Alexandria, Egypt</span>
         </div>
 
-        <div className="flex flex-1 flex-col justify-center gap-10 lg:flex-row lg:items-end lg:justify-between">
+        <div className="flex flex-1 flex-col justify-center gap-6 lg:max-w-xl">
+          <p
+            ref={eyebrowRef}
+            className="font-mono text-xs uppercase tracking-[0.3em] text-accent"
+          >
+            Frontend Developer | React.js Developer
+          </p>
+
           <div className="inline-block">
-            <h1 className="font-display uppercase leading-[0.85] tracking-tight text-foreground">
+            <h1 className="font-display uppercase leading-[0.85] tracking-tight">
               <span className="block overflow-hidden">
                 <span
                   ref={nameLine1Ref}
-                  className="block text-[15vw] sm:text-[11vw] lg:text-[7vw]"
+                  className="text-shimmer block bg-clip-text text-[15vw] text-transparent drop-shadow-[0_0_25px_rgba(34,197,94,0.25)] sm:text-[11vw] lg:text-[7vw]"
                 >
                   Tarek
                 </span>
@@ -199,7 +295,7 @@ export default function Hero() {
               <span className="block overflow-hidden">
                 <span
                   ref={nameLine2Ref}
-                  className="block text-[15vw] sm:text-[11vw] lg:text-[7vw]"
+                  className="text-shimmer block bg-clip-text text-[15vw] text-transparent drop-shadow-[0_0_25px_rgba(34,197,94,0.25)] sm:text-[11vw] lg:text-[7vw]"
                 >
                   Helal
                 </span>
@@ -207,85 +303,106 @@ export default function Hero() {
             </h1>
           </div>
 
-          <div className="flex flex-col items-start gap-8 lg:items-end lg:pb-2 lg:text-right">
-            <p ref={subtitleRef} className="text-sm text-muted sm:text-base">
-              Frontend Developer | React.js Developer
-            </p>
+          <p ref={subtitleRef} className="max-w-md text-sm text-muted sm:text-base">
+            Building modern digital experiences with code, design, and purpose.
+          </p>
 
-            <div
-              ref={ctaRef}
-              className="flex flex-col items-start gap-3 lg:items-end"
-            >
-              <MagneticButton className="inline-block">
-                {CV_PATH ? (
-                  <a
-                    href={CV_PATH}
-                    download
-                    className="inline-flex items-center gap-3 rounded-full border border-line px-8 py-4 text-xs uppercase tracking-[0.25em] text-foreground transition-all duration-300 hover:-translate-y-1 hover:border-[var(--hero-violet)] hover:text-[var(--hero-violet)] hover:shadow-[0_0_24px_rgba(167,139,250,0.35)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--hero-violet)] focus-visible:outline-offset-4"
-                  >
-                    Download CV
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    title="CV asset not yet available"
-                    className="inline-flex cursor-not-allowed items-center gap-3 rounded-full border border-line px-8 py-4 text-xs uppercase tracking-[0.25em] text-muted opacity-60"
-                  >
-                    Download CV
-                  </button>
-                )}
-              </MagneticButton>
-              <span className="font-mono text-[0.6rem] text-muted-dim">
-                {CV_PATH ? "cv.pdf" : "cv.pdf — pending"}
-              </span>
-            </div>
-
-            <div ref={contactRef} className="flex flex-col items-start gap-3 lg:items-end">
+          <div ref={ctaRef} className="flex flex-wrap items-center gap-4">
+            <MagneticButton>
               <a
-                href="mailto:tatrkhelal@gmail.com"
-                className="font-mono text-xs text-muted transition-colors duration-300 hover:text-[var(--hero-violet)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--hero-violet)] focus-visible:outline-offset-4"
+                href="#projects"
+                onClick={handleNavigate("#projects")}
+                className="group inline-flex items-center gap-3 rounded-full bg-accent px-8 py-4 text-xs font-medium uppercase tracking-[0.25em] text-background transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:shadow-[0_0_28px_rgba(217,255,63,0.35)] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
               >
-                <span className="text-muted-dim">email:</span>{" "}
-                tatrkhelal@gmail.com
+                View Projects
+                <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
-              <div className="flex items-center gap-4">
-                {SOCIAL_LINKS.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={social.label}
-                    title={social.label}
-                    data-cursor="hover"
-                    className="text-muted transition-all duration-300 hover:-translate-y-0.5 hover:text-[var(--hero-violet)] hover:drop-shadow-[0_0_6px_rgba(167,139,250,0.6)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--hero-violet)] focus-visible:outline-offset-4"
+            </MagneticButton>
+            <MagneticButton>
+              <button
+                ref={talkButtonRef}
+                type="button"
+                onClick={() => setContactOpen((v) => !v)}
+                aria-expanded={contactOpen}
+                aria-label={contactOpen ? "Close contact panel" : "Open contact panel"}
+                data-cursor="hover"
+                className="inline-flex items-center gap-3 rounded-full border border-line bg-white/[0.02] px-8 py-4 text-xs uppercase tracking-[0.25em] text-foreground backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:scale-[1.03] hover:border-accent hover:text-accent hover:shadow-[0_0_20px_rgba(217,255,63,0.12)] active:scale-95 focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-4"
+              >
+                Let&apos;s Talk
+              </button>
+            </MagneticButton>
+          </div>
+
+          <div
+            ref={statsRef}
+            className="flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-line pt-6"
+          >
+            {HERO_STATS.map((stat, i) => (
+              <div key={stat.label} className="flex flex-col">
+                <span className="font-display text-2xl text-foreground sm:text-3xl">
+                  {stat.prefix}
+                  <span
+                    ref={(el) => {
+                      counterRefs.current[i] = el;
+                    }}
                   >
-                    <social.icon size={16} />
-                  </a>
-                ))}
+                    {stat.value}
+                  </span>
+                  {stat.suffix}
+                </span>
+                <span className="font-mono text-[0.6rem] uppercase tracking-[0.2em] text-muted-dim">
+                  {stat.label}
+                </span>
               </div>
-            </div>
+            ))}
           </div>
         </div>
 
-        <div
-          ref={scrollRef}
-          className="flex flex-col items-center gap-3 self-center"
-        >
+        <div ref={scrollRef} className="flex flex-col items-center gap-3 self-center">
           <span className="font-mono text-[0.6rem] uppercase tracking-[0.3em] text-muted">
             scroll
           </span>
           <span className="relative h-10 w-5 overflow-hidden">
             <ArrowDown
               ref={arrowRef}
-              className="absolute left-1/2 top-0 h-4 w-4 -translate-x-1/2 text-[var(--hero-violet)]"
+              className="absolute left-1/2 top-0 h-4 w-4 -translate-x-1/2 text-accent"
               strokeWidth={1.5}
               aria-hidden="true"
             />
           </span>
         </div>
       </div>
+
+      {/* Portrait stage — on mobile/tablet this is a real, correctly-sized
+          block in normal document flow (so it always lands safely below the
+          text/CTA/stats/scroll column, never overlapping it), giving the
+          orbit rings/particles/portrait a shared containing block sized just
+          for them instead of the ever-growing section. At `lg:` it collapses
+          to `display: contents`, so it contributes no box of its own and
+          every child's existing `lg:absolute` positioning resolves against
+          the section exactly as before — desktop is untouched. */}
+      <div className="relative mt-10 h-[52vh] sm:h-[62vh] lg:contents">
+        <HeroOrbitSystem ready={ready} pointerX={pointer.x} pointerY={pointer.y} />
+        <HeroParticles variant="back" ready={ready} pointerX={pointer.x} pointerY={pointer.y} />
+        <HeroPortrait
+          containerRef={heroRef}
+          ready={ready}
+          isMobile={isMobile}
+          pointerX={pointer.x}
+          pointerY={pointer.y}
+        />
+        <HeroParticles variant="front" ready={ready} pointerX={pointer.x} pointerY={pointer.y} />
+      </div>
+
+      <HeroFloatingCards
+        ready={ready}
+        pointerX={pointer.x}
+        pointerY={pointer.y}
+        socialLinks={SOCIAL_LINKS}
+        contactOpen={contactOpen}
+        onContactClose={() => setContactOpen(false)}
+        talkButtonRef={talkButtonRef}
+      />
     </section>
   );
 }

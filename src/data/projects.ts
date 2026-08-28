@@ -17,6 +17,9 @@ export interface Project {
   cursorLabel: string;
   featured?: boolean;
   images?: ProjectImages;
+  // Optional per-project glow color for its visual card. Falls back to the
+  // site's lime accent (--color-accent) when omitted.
+  accentColor?: string;
 }
 
 export const projects: Project[] = [
@@ -48,10 +51,18 @@ export const projects: Project[] = [
     description:
       "An immersive product showcase blending GSAP choreography with Three.js visuals for a native-app-grade browsing experience.",
     tech: ["React.js", "GSAP", "Three.js", "3D Visuals"],
-    live: null,
+    live: "https://iphone-store-tau.vercel.app/",
     github: null,
     cursorLabel: "VIEW PROJECT",
-    featured: true,
+    images: {
+      hero: "/projects/iphone-store/1.png",
+      gallery: [
+        "/projects/iphone-store/2.png",
+        "/projects/iphone-store/3.png",
+        "/projects/iphone-store/4.png",
+      ],
+      ready: true,
+    },
   },
   {
     id: "dashboard",

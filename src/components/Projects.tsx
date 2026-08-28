@@ -1,54 +1,44 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import { gsap, ScrollTrigger } from "@/lib/gsap";
-import ProjectPanel from "./ProjectPanel";
+import { useRef, useState } from "react";
+import { useMotionValueEvent, useScroll, useTransform } from "framer-motion";
+import ProjectInfoColumn from "./ProjectInfoColumn";
+import ProjectVisualCard from "./ProjectVisualCard";
+import ProjectMobileCard from "./ProjectMobileCard";
 import { projects } from "@/data/projects";
 
 export default function Projects() {
-  const pinRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-  const progressRef = useRef(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const total = projects.length;
 
-  useEffect(() => {
-    const pinTarget = pinRef.current;
-    const track = trackRef.current;
-    if (!pinTarget || !track) return;
+  // Pure CSS `position: sticky` drives the pin below (not a JS scroll-jack),
+  // so native wheel/touch scrolling is untouched — `scrollYProgress` just
+  // observes it to know how far through the pinned range we are.
+  const { scrollYProgress: rawScrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start start", "end end"],
+  });
 
-    const ctx = gsap.context(() => {
-      ScrollTrigger.matchMedia({
-        "(min-width: 1024px)": () => {
-          const totalScroll = track.scrollWidth - window.innerWidth;
-          // Stretches the scroll distance beyond the raw pixel width of the
-          // track so each project lingers on screen longer (more "vertical
-          // scroll space" per project) without changing the pinned panel's
-          // own height or the horizontal travel distance.
-          const SCROLL_STRETCH = 1.7;
+  // Elastic/rubber-band overscroll (trackpads, iOS Safari) can momentarily
+  // push the raw value a hair outside [0, 1] at either end of the pinned
+  // range. Re-clamping here — once, at the source — guarantees every
+  // consumer below (the index calculation and every card's own
+  // useTransform) always sees a value inside [0, 1], so the last project
+  // holds instead of the index transiently reading as out of range.
+  const scrollYProgress = useTransform(rawScrollYProgress, [0, 1], [0, 1], {
+    clamp: true,
+  });
 
-          gsap.to(track, {
-            x: -totalScroll,
-            ease: "none",
-            scrollTrigger: {
-              trigger: pinTarget,
-              start: "top top",
-              end: () => `+=${totalScroll * SCROLL_STRETCH}`,
-              scrub: 1,
-              pin: true,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                progressRef.current = self.progress;
-              },
-            },
-          });
-        },
-      });
-    }, pinTarget);
-
-    return () => ctx.revert();
-  }, []);
+  useMotionValueEvent(scrollYProgress, "change", (value) => {
+    const clampedValue = Math.min(Math.max(value, 0), 1);
+    const calculatedIndex = Math.floor(clampedValue * total);
+    const index = Math.min(Math.max(calculatedIndex, 0), total - 1);
+    setActiveIndex((prev) => (prev === index ? prev : index));
+  });
 
   return (
-    <section id="projects" className="relative overflow-hidden">
+    <section id="projects" className="relative">
       <div className="px-6 pb-10 pt-28 sm:px-10 lg:px-16 lg:pt-40">
         <span className="font-mono text-xs uppercase tracking-[0.25em] text-muted">
           {"// SELECTED WORK"}
@@ -58,21 +48,37 @@ export default function Projects() {
         </h2>
       </div>
 
-      <div ref={pinRef} className="relative">
-        <div
-          ref={trackRef}
-          className="flex flex-col lg:h-screen lg:w-[400vw] lg:flex-row"
-        >
-          {projects.map((project, i) => (
-            <ProjectPanel
-              key={project.id}
-              project={project}
-              index={i}
-              progressRef={progressRef}
-              totalPanels={projects.length}
-            />
-          ))}
+      {/* Desktop: pinned parallax showcase */}
+      <div
+        ref={containerRef}
+        className="relative hidden lg:block"
+        style={{ height: `calc(100vh * ${total})` }}
+      >
+        <div className="sticky top-0 flex h-screen items-center overflow-hidden px-16">
+          <div className="grid h-[80%] w-full grid-cols-[38%_1fr] gap-12 xl:grid-cols-[35%_1fr]">
+            <ProjectInfoColumn projects={projects} activeIndex={activeIndex} />
+
+            <div className="relative h-full w-full">
+              {projects.map((project, i) => (
+                <ProjectVisualCard
+                  key={project.id}
+                  project={project}
+                  index={i}
+                  total={total}
+                  scrollYProgress={scrollYProgress}
+                  isActive={i === activeIndex}
+                />
+              ))}
+            </div>
+          </div>
         </div>
+      </div>
+
+      {/* Mobile / tablet: natural stacked flow, no pinning */}
+      <div className="flex flex-col gap-16 px-6 pb-24 sm:px-10 lg:hidden">
+        {projects.map((project, i) => (
+          <ProjectMobileCard key={project.id} project={project} index={i} />
+        ))}
       </div>
     </section>
   );

@@ -6,8 +6,8 @@ import { useLenis } from "@/lib/lenis-context";
 import MobileMenu from "./MobileMenu";
 
 const NAV_LINKS = [
+  { label: "Work", href: "#projects" },
   { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
@@ -65,21 +65,17 @@ export default function Navbar() {
         </div>
 
         <div className="flex items-center gap-8">
-          <nav className="hidden items-center gap-1 lg:flex">
-            {NAV_LINKS.map((link, i) => (
-              <span key={link.href} className="flex items-center">
-                <a
-                  href={link.href}
-                  onClick={(e) => handleNavigate(e, link.href)}
-                  data-cursor="hover"
-                  className="text-xs uppercase tracking-[0.2em] text-muted transition-colors hover:text-accent"
-                >
-                  {link.label}
-                </a>
-                {i < NAV_LINKS.length - 1 && (
-                  <span className="text-muted">,&nbsp;</span>
-                )}
-              </span>
+          <nav className="hidden items-center gap-8 lg:flex">
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={(e) => handleNavigate(e, link.href)}
+                data-cursor="hover"
+                className="relative text-xs uppercase tracking-[0.2em] text-muted transition-colors after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-accent after:transition-all after:duration-300 hover:text-accent hover:after:w-full"
+              >
+                {link.label}
+              </a>
             ))}
           </nav>
 
@@ -88,7 +84,7 @@ export default function Navbar() {
             onClick={() => setOpen((v) => !v)}
             data-cursor="hover"
             aria-label={open ? "Close menu" : "Open menu"}
-            className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line transition-colors hover:border-accent"
+            className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line transition-colors hover:border-accent lg:hidden"
           >
             <span className="relative flex h-3 w-4 flex-col justify-between">
               <motion.span
