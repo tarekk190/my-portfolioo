@@ -67,8 +67,18 @@ export const content = {
       "Tarek Helal, in a black blazer over a t-shirt printed with the </> code symbol",
   },
 
+  /** Shared section chrome: "SHEET 02 / 07" etc. */
+  sheets: 7,
+
   specs: {
+    sheet: 2,
+    kicker: "Technical specifications",
     title: "Specifications",
+    lead: "What's under the hood,",
+    leadItalic: "and what it's been tested on.",
+    columns: { module: "Module", daily: "Daily drivers", kit: "Also in the kit" },
+    statsLabel: "Measured output",
+    breakdownLabel: "Breakdown",
     groups: [
       {
         name: "Frontend",

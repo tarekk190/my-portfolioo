@@ -53,8 +53,8 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   };
 }
 
-/** Runs before first paint: skips the intro sequence after the first visit in a session. */
-const bootScript = `try{if(sessionStorage.getItem("th01:booted"))document.documentElement.dataset.booted="1"}catch(e){}`;
+/** Runs before first paint: flags JS (for scroll reveals) and skips the intro after the first view in a session. */
+const bootScript = `document.documentElement.dataset.js="";try{if(sessionStorage.getItem("th01:booted"))document.documentElement.dataset.booted="1"}catch(e){}`;
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
