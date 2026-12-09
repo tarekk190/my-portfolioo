@@ -531,12 +531,12 @@ export const content = {
       },
       {
         id: "LOG-02",
-        institution: "Route Academy",
+        institution: "Route IT Training Center",
         institutionAlt: null,
         institutionAr: null,
-        credential: "Front-End Development Diploma",
-        dates: "2024 – 2025",
-        hours: null, // TODO: read from public/certs/route.* once added (or confirm "no hours listed")
+        credential: "Frontend Development Diploma",
+        dates: "Completed Feb 2025",
+        hours: null, // certificate lists no hours
         hoursBreakdown: false,
         note: "Where I learned to code professionally: modern JavaScript, React and production UI.",
         cert: "route",
@@ -569,7 +569,7 @@ export const content = {
     {
       version: "v1.0",
       date: "2024–2025",
-      title: "Route Academy — Front-End Development Diploma",
+      title: "Route IT Training Center — Frontend Development Diploma",
       notes: [["Added", "React, modern UI"]],
     },
     {
