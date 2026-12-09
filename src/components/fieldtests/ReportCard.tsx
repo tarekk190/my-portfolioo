@@ -128,6 +128,18 @@ export default function ReportCard({
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </Link>
+            {test.stores?.appStore && (
+              <a href={test.stores.appStore} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                {labels.appStore} <span aria-hidden="true">↗</span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            )}
+            {test.stores?.googlePlay && (
+              <a href={test.stores.googlePlay} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                {labels.googlePlay} <span aria-hidden="true">↗</span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            )}
             {test.live && (
               <a href={test.live} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
                 {labels.live} <span aria-hidden="true">↗</span>

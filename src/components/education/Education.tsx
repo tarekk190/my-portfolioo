@@ -70,7 +70,7 @@ export default function Education({ c }: { c: SiteContent }) {
                       )}
                       <div>
                         <dt>{L.status}</dt>
-                        <dd>{cert ? L.onFile : L.selfReported}</dd>
+                        <dd>{cert ? L.onFile : L.onRequest}</dd>
                       </div>
                     </dl>
 

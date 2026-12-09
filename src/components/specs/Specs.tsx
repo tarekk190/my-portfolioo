@@ -9,6 +9,9 @@ const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 export default function Specs({ c }: { c: SiteContent }) {
   const { specs } = c;
+  const published = c.fieldTests.filter((t) => t.published).length;
+  const valueOf = (s: (typeof specs.stats)[number]) =>
+    "countOf" in s && s.countOf === "publishedFieldTests" ? published : s.value;
 
   return (
     <section id="specs" className="sheet" aria-labelledby="specs-title">
@@ -30,7 +33,7 @@ export default function Specs({ c }: { c: SiteContent }) {
               {specs.statsLabel} · {String(i + 1).padStart(2, "0")}
             </p>
             <p className="stat__value">
-              <CountUp value={s.value} />
+              <CountUp value={valueOf(s)} />
               {s.suffix && <span className="stat__suffix">{s.suffix}</span>}
             </p>
             {"breakdown" in s && s.breakdown ? (

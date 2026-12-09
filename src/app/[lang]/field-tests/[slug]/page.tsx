@@ -102,6 +102,32 @@ export default async function FieldTestPage({ params }: PageProps<"/[lang]/field
         </ol>
       ) : null,
     },
+    {
+      key: "incident",
+      title: S.incident,
+      body: cs.incident ? (
+        <div className="incident">
+          <p className="incident__id">
+            {test.id} · {S.incident}
+          </p>
+          <ol className="incident__flow">
+            <li>
+              <span>{L.issue}</span>
+              <b>{cs.incident.issue}</b>
+            </li>
+            <li>
+              <span>{L.fix}</span>
+              <b>{cs.incident.fix}</b>
+            </li>
+            <li data-resolved="">
+              <span>{L.incidentStatus}</span>
+              <b>{cs.incident.status}</b>
+            </li>
+          </ol>
+        </div>
+      ) : null,
+      devOnly: true,
+    },
     { key: "result", title: S.result, body: cs.result ? <p className="case-lead">{cs.result}</p> : null },
     {
       key: "screens",
@@ -122,7 +148,7 @@ export default async function FieldTestPage({ params }: PageProps<"/[lang]/field
         </div>
       ) : null,
     },
-  ].filter((s) => s.body || isDev);
+  ].filter((s) => s.body || (isDev && !("devOnly" in s)));
 
   const prev = published[index - 1];
   const next = published[index + 1];
@@ -178,6 +204,22 @@ export default async function FieldTestPage({ params }: PageProps<"/[lang]/field
                 </dd>
               </div>
             </dl>
+            {(test.stores?.appStore || test.stores?.googlePlay) && (
+              <div className="case-stores">
+                {test.stores?.appStore && (
+                  <a href={test.stores.appStore} target="_blank" rel="noopener noreferrer" className="btn btn--solid">
+                    {L.appStore} <span aria-hidden="true">↗</span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                )}
+                {test.stores?.googlePlay && (
+                  <a href={test.stores.googlePlay} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
+                    {L.googlePlay} <span aria-hidden="true">↗</span>
+                    <span className="sr-only">(opens in a new tab)</span>
+                  </a>
+                )}
+              </div>
+            )}
             {test.live && (
               <a href={test.live} target="_blank" rel="noopener noreferrer" className="btn btn--solid case-live">
                 {L.live} <span aria-hidden="true">↗</span>

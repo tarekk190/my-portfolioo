@@ -45,7 +45,14 @@ export type FieldTest = {
   /** App store links for mobile apps. */
   stores?: { appStore: string | null; googlePlay: string | null };
   media: { hero: string | null; gallery: string[] };
-  caseStudy: { problem: string; decisions: string[]; result: string | null; next: string[] };
+  caseStudy: {
+    problem: string;
+    decisions: string[];
+    /** Optional before/after shown as an incident report. */
+    incident?: { issue: string; fix: string; status: string };
+    result: string | null;
+    next: string[];
+  };
 };
 
 export const content = {
@@ -69,6 +76,7 @@ export const content = {
   nav: [
     { id: "specs", label: "Specs" },
     { id: "field-tests", label: "Field tests" },
+    { id: "education", label: "Training" },
     { id: "changelog", label: "Changelog" },
     { id: "reserve", label: "Contact" },
   ],
@@ -142,8 +150,13 @@ export const content = {
         kit: ["OpenAI API", "n8n"],
       },
       {
+        name: "Deploy & infrastructure",
+        daily: ["Vercel", "Docker"],
+        kit: ["VPS (Linux)", "Cloudflare"],
+      },
+      {
         name: "Tooling",
-        daily: ["Git", "GitHub", "Vercel"],
+        daily: ["Git", "GitHub"],
         kit: ["Postman", "Zod", "Formik", "Yup"],
       },
       {
@@ -154,7 +167,7 @@ export const content = {
     ],
     stats: [
       { value: 2, suffix: "+", label: "years building for the web" },
-      { value: 3, suffix: "", label: "field tests" },
+      { value: 0, suffix: "", label: "field tests", countOf: "publishedFieldTests" }, // value is computed
       {
         value: 562,
         suffix: "",
@@ -190,6 +203,11 @@ export const content = {
       previous: "Previous report",
       pending: "Pending: to be documented",
       nextTag: "Next revision",
+      appStore: "App Store",
+      googlePlay: "Google Play",
+      issue: "Issue",
+      fix: "Fix",
+      incidentStatus: "Status",
     },
     caseSections: {
       brief: "Brief",
@@ -200,6 +218,7 @@ export const content = {
       result: "Result",
       screens: "Screens",
       next: "What I'd do next",
+      incident: "Incident report",
     },
   },
 
@@ -310,22 +329,55 @@ export const content = {
     {
       id: "FT-004",
       slug: "px-league",
-      published: false, // TODO: publish once the fields below are filled
-      name: "px-league",
-      category: "Mobile app", // TODO
-      summary: "", // TODO: one-line description
-      highlights: [],
-      environment: "iOS · Android", // confirmed: on both stores
+      published: true,
+      name: "PX League",
+      category: "Mobile app · Solo product",
+      summary:
+        "A football predictions app: follow live matches, predict results, join public or private leagues and climb the leaderboard.",
+      highlights: [
+        "Live match updates: today's matches, scores and results",
+        "Predictions scored on a points system",
+        "Public and private leagues with friend invites",
+        "Leaderboards and push notifications",
+        "Arabic-first with full RTL",
+      ],
+      environment: "iOS · Android (AR · RTL)",
       client: null,
-      role: "", // TODO
-      stack: [], // TODO: e.g. Flutter, Dart, Firebase — only what you used
-      status: "LIVE", // on both stores
+      role: "Solo developer: design, Flutter app, Node.js backend, deployment and operations",
+      stack: ["Flutter", "Dart", "Node.js", "Docker", "VPS (Linux)", "Cloudflare"],
+      status: "LIVE",
       stamp: "PASSED",
       live: null,
-      repo: null, // TODO_LINK: source repo, if public
-      stores: { appStore: null, googlePlay: null }, // TODO_LINK ×2
-      media: { hero: null, gallery: [] }, // TODO: /projects/ft-004/hero.webp
-      caseStudy: { problem: "", decisions: [], result: null, next: [] },
+      repo: null,
+      stores: {
+        appStore: "https://apps.apple.com/sa/app/px-league/id6806053831?l=ar",
+        googlePlay: "https://play.google.com/store/apps/details?id=com.pxleague.app",
+      },
+      media: { hero: null, gallery: [] }, // TODO: screenshots → /projects/ft-004/hero.webp (+ gallery)
+      caseStudy: {
+        problem:
+          "Users need to follow live match events (scores, results, predictions and leaderboards) as they happen. After launch, users reported that live events and in-app updates weren't arriving reliably for many of them. For a predictions app, that's the core experience breaking.",
+        decisions: [
+          "Treated reliability as the product, not a backend detail: fixing live updates came before shipping new features.",
+          "Moved the backend off its original hosting to my own VPS, so I control the server, the resources and the runtime.",
+          "Containerized the Node.js backend with Docker for consistent, reproducible deployments and easy restarts.",
+          "Put Cloudflare in front of the server for DNS, SSL and protection.",
+          "Built the app Arabic-first with full RTL, for a Saudi and Gulf football audience.",
+        ],
+        incident: {
+          issue: "Live events unreliable",
+          fix: "VPS + Docker + Cloudflare",
+          status: "Resolved",
+        },
+        result:
+          "After the move to a VPS with Docker, the live-event problems users were reporting stopped. The app has run in production since, live on the App Store and Google Play: users follow matches, make predictions and compete in private leagues without the earlier issues.",
+        next: [
+          "Monitoring and alerts (uptime and error tracking) to catch problems before users report them.",
+          "A CI/CD pipeline that builds the Docker image and deploys automatically on every release.",
+          "Load testing for peak moments (big matches), and horizontal scaling of the backend when needed.",
+          "Richer social features: in-league chat and shareable prediction cards.",
+        ],
+      },
     },
     {
       id: "FT-005",
@@ -455,7 +507,7 @@ export const content = {
       status: "Status",
       verified: "Verified",
       onFile: "Certificate on file",
-      selfReported: "Self-reported",
+      onRequest: "Certificate available on request",
       viewCredential: "View credential",
       hoursBreakdown: "562 hours · official breakdown",
     },
@@ -479,7 +531,7 @@ export const content = {
         institutionAr: null,
         credential: "Front-End Development Diploma",
         dates: "2024 – 2025",
-        hours: null, // TODO: add if the diploma lists total hours
+        hours: null, // TODO: read from public/certs/route.* once added (or confirm "no hours listed")
         hoursBreakdown: false,
         note: "Where I learned to code professionally: modern JavaScript, React and production UI.",
         cert: "route",
