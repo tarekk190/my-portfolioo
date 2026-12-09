@@ -332,7 +332,7 @@ export const content = {
       slug: "px-league",
       published: true,
       name: "PX League",
-      category: "Mobile app · iOS + Android", // TODO: own product or client (freelance)? user answered both
+      category: "Freelance · client app",
       summary:
         "A football predictions app: follow live matches, predict results, join public or private leagues and climb the leaderboard.",
       highlights: [
@@ -343,7 +343,7 @@ export const content = {
         "Arabic-first with full RTL",
       ],
       environment: "iOS · Android (AR · RTL)",
-      client: null,
+      client: "Tariq Humedi",
       role: "Solo developer: design, Flutter app, Node.js backend, deployment and operations",
       stack: ["Flutter", "Dart", "Node.js", "Docker", "VPS (Linux)", "Cloudflare"],
       status: "LIVE",
