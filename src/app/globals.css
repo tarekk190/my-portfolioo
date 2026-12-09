@@ -3053,3 +3053,6 @@ html[data-nav="back"]::view-transition-new(root) {
     opacity: 1;
   }
 }
+.hours__toggle {
+  min-height: 44px;
+}
