@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import Barcode from "../Barcode";
+import CalloutSheet from "./CalloutSheet";
+import { tick } from "../app/haptics";
 import type { SiteContent } from "@/content/content";
 
 // Geometry in the reference's 880×800 drawing space.
@@ -29,6 +31,9 @@ export default function HeroStage({ c }: { c: SiteContent }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
   const [pinned, setPinned] = useState<string | null>(null);
+  const [sheet, setSheet] = useState<string | null>(null);
+  const [tilt, setTilt] = useState<"off" | "ask" | "on" | "drag">("off");
+  const lastHotspot = useRef<HTMLButtonElement | null>(null);
 
   // Remember that the intro ran, so later page views in this session skip it.
   useEffect(() => {
@@ -66,11 +71,97 @@ export default function HeroStage({ c }: { c: SiteContent }) {
     };
   }, []);
 
+  // Phones: gyroscope tilt (iOS asks first), with a drag fallback.
+  useEffect(() => {
+    const el = wrapRef.current;
+    if (!el) return;
+    const coarse = window.matchMedia("(pointer: coarse)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!coarse || reduced) return;
+
+    const set = (x: number, y: number) => {
+      el.style.setProperty("--px", Math.max(-1, Math.min(1, x)).toFixed(3));
+      el.style.setProperty("--py", Math.max(-1, Math.min(1, y)).toFixed(3));
+    };
+    let frame = 0;
+    const onOrient = (e: DeviceOrientationEvent) => {
+      if (e.gamma == null || e.beta == null) return;
+      const { gamma, beta } = e;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => set(gamma / 25, (beta - 45) / 25));
+      setTilt("on");
+    };
+    // Drag fallback: horizontal drags on the portrait tilt it; vertical scrolling still works.
+    let start: { x: number; y: number } | null = null;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") start = { x: e.clientX, y: e.clientY };
+    };
+    const onMove = (e: PointerEvent) => {
+      if (!start || el.dataset.tilt === "on") return;
+      set((e.clientX - start.x) / 120, (e.clientY - start.y) / 160);
+    };
+    const onUp = () => {
+      start = null;
+      if (el.dataset.tilt !== "on") set(0, 0);
+    };
+    const stage = el.querySelector<HTMLElement>(".stage");
+    stage?.addEventListener("pointerdown", onDown);
+    stage?.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+    window.addEventListener("pointercancel", onUp);
+
+    const DOE = window.DeviceOrientationEvent as unknown as { requestPermission?: () => Promise<string> } | undefined;
+    const listen = () => window.addEventListener("deviceorientation", onOrient);
+    let granted = false;
+    try {
+      granted = sessionStorage.getItem("th01:motion") === "granted";
+    } catch {}
+    const needsAsk = typeof DOE?.requestPermission === "function" && !granted;
+    if (!needsAsk && DOE) listen();
+    const init = requestAnimationFrame(() => setTilt(needsAsk ? "ask" : "drag"));
+    const onGranted = () => {
+      setTilt("drag");
+      listen();
+    };
+    window.addEventListener("th01:motion-granted", onGranted);
+    return () => {
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(init);
+      window.removeEventListener("deviceorientation", onOrient);
+      window.removeEventListener("th01:motion-granted", onGranted);
+      stage?.removeEventListener("pointerdown", onDown);
+      stage?.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      window.removeEventListener("pointercancel", onUp);
+    };
+  }, []);
+
+  /** iOS: motion access needs a tap. Also unlocks shake-to-toggle X-Ray. */
+  async function askMotion() {
+    tick();
+    type Req = { requestPermission?: () => Promise<string> };
+    try {
+      const [o] = await Promise.all([
+        (window.DeviceOrientationEvent as unknown as Req).requestPermission?.(),
+        (window.DeviceMotionEvent as unknown as Req | undefined)?.requestPermission?.().catch(() => "denied"),
+      ]);
+      if (o === "granted") {
+        try {
+          sessionStorage.setItem("th01:motion", "granted");
+        } catch {}
+        window.dispatchEvent(new Event("th01:motion-granted"));
+        return;
+      }
+    } catch {}
+    setTilt("drag");
+  }
+
   const { hero, identity } = c;
-  const current = active ?? pinned;
+  const M = hero.mobile;
+  const current = active ?? pinned ?? sheet;
 
   return (
-    <div ref={wrapRef} className="stage-wrap" data-active={current ?? undefined} dir="ltr">
+    <div ref={wrapRef} className="stage-wrap" data-active={current ?? undefined} data-tilt={tilt} dir="ltr">
       <div className="stage">
         <div className="stage__inner">
           {/* Drafting layer: spotlight, dimension lines, serial plate */}
@@ -150,9 +241,50 @@ export default function HeroStage({ c }: { c: SiteContent }) {
                 );
               })}
             </svg>
+            {/* Phones: tappable hotspots on the dots (≥ 44px) */}
+            {hero.callouts.map((co) => {
+              const [cx, cy] = GEOMETRY[co.id].dot;
+              return (
+                <button
+                  key={`h${co.id}`}
+                  type="button"
+                  className="hotspot"
+                  style={{ left: px(cx), top: py(cy) }}
+                  aria-label={`${M.hotspot} ${co.id}: ${co.name}`}
+                  aria-haspopup="dialog"
+                  onClick={(e) => {
+                    tick();
+                    lastHotspot.current = e.currentTarget;
+                    setSheet(co.id);
+                  }}
+                >
+                  <span>{co.id}</span>
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
+
+      {tilt === "ask" && (
+        <button type="button" className="tilt-chip" onClick={askMotion}>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+            <rect x="7" y="3" width="10" height="18" rx="2" transform="rotate(-12 12 12)" />
+          </svg>
+          {M.tilt}
+        </button>
+      )}
+
+      <CalloutSheet
+        callouts={hero.callouts}
+        open={sheet}
+        onChange={setSheet}
+        onClose={() => {
+          setSheet(null);
+          lastHotspot.current?.focus();
+        }}
+        labels={{ close: M.close, prev: M.prev, next: M.next, of: M.of }}
+      />
 
       <ol className="callouts" aria-label="Feature callouts">
         {hero.callouts.map((co, i) => {

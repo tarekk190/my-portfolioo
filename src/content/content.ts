@@ -103,6 +103,17 @@ export const content = {
       { id: "03", name: "CHASSIS", text: "Built for scale, clients & deadlines" },
       { id: "04", name: "CORE", text: "</> powered. Ships websites & apps" },
     ],
+    /** Phone app: hotspots + bottom sheet + tilt. */
+    mobile: {
+      hotspot: "Open callout",
+      tilt: "Enable tilt",
+      tiltHint: "Tilt your phone",
+      dragHint: "Drag the portrait",
+      close: "Close",
+      prev: "Previous callout",
+      next: "Next callout",
+      of: "/",
+    },
     portraitAlt:
       "Tarek Helal, in a black blazer over a t-shirt printed with the </> code symbol",
   },
@@ -597,6 +608,34 @@ export const content = {
 
   reserve: {
     configurations: ["Landing page", "Web app", "Full platform", "Full-time role"],
+  },
+
+  /** Phone-only app shell: bottom tabs, app bar, contact screen. */
+  app: {
+    tabs: [
+      { id: "home", label: "Home" },
+      { id: "work", label: "Work" },
+      { id: "specs", label: "Specs" },
+      { id: "training", label: "Training" },
+      { id: "contact", label: "Contact" },
+    ],
+    tabsLabel: "Sections",
+    status: "Open to work",
+    reserve: "Reserve a slot",
+    share: "Share this unit",
+    shareText: "Tarek Helal (TH-01): software developer for websites and apps.",
+    copied: "Link copied",
+    contact: {
+      kicker: "Contact",
+      title: "Reach the unit",
+      lead: "Email or WhatsApp, whichever is easier for you.",
+      email: "Email",
+      whatsapp: "WhatsApp",
+      linkedin: "LinkedIn",
+      github: "GitHub",
+      saveContact: "Save contact",
+      saveContactNote: "Adds TH-01 to your phone's contacts (.vcf)",
+    },
   },
 };
 

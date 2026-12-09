@@ -1890,3 +1890,601 @@ html:not([data-js]) .td__hint,
 .frame[data-device="phone"] .frame__img {
   object-position: top center;
 }
+
+/* ───────────────────────── Phone app shell (≤ 767px) ─────────────────────────
+   AppShell sets html[data-app] on phones; each tab shows one [data-screen]. */
+:where(button).btn {
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+}
+:where(button).btn--solid {
+  background-color: var(--ink);
+  color: var(--paper);
+}
+.app-bar,
+.app-tabs,
+.app-reserve,
+.app-toast,
+.screen--app-only {
+  display: none;
+}
+@media (max-width: 767px) {
+  :root {
+    --app-bar-h: 56px;
+    --app-tabs-h: 64px;
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  html {
+    scroll-padding-top: calc(var(--app-bar-h) + var(--safe-top) + 8px);
+  }
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body:has(.app-tabs) .th-header {
+    display: none;
+  }
+  body:has(.app-tabs) .th-page {
+    padding-top: calc(var(--app-bar-h) + var(--safe-top));
+    padding-bottom: calc(var(--app-tabs-h) + var(--safe-bottom) + 88px);
+    padding-inline: max(var(--page-pad), env(safe-area-inset-left, 0px)) max(var(--page-pad), env(safe-area-inset-right, 0px));
+  }
+  .screen--app-only {
+    display: block;
+  }
+  html[data-app] .screen:not([data-active]) {
+    display: none;
+  }
+  /* each screen fills at least the visible area between the bars */
+  html[data-app] .screen[data-active] {
+    min-height: calc(100dvh - var(--app-bar-h) - var(--app-tabs-h) - var(--safe-top) - var(--safe-bottom));
+  }
+
+  /* top app bar */
+  .app-bar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: calc(var(--app-bar-h) + var(--safe-top));
+    padding: var(--safe-top) 6px 0 var(--page-pad);
+    border-bottom: 1.5px solid var(--ink);
+    background: rgb(233 231 225 / 0.86);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    view-transition-name: app-bar;
+  }
+  .app-bar__brand {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-height: 44px;
+    align-content: center;
+    flex-wrap: wrap;
+    margin-inline-end: auto;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .app-bar__brand b {
+    font-family: var(--font-sans);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .app-bar__status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .app-bar__status i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--signal);
+    animation: app-pulse 2s ease-in-out infinite;
+  }
+  .app-icon-btn {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .app-icon-btn:active {
+    background: rgb(17 17 17 / 0.08);
+  }
+
+  /* bottom tab bar */
+  .app-tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: calc(var(--app-tabs-h) + var(--safe-bottom));
+    padding-bottom: var(--safe-bottom);
+    border-top: 1.5px solid var(--ink);
+    background: rgb(233 231 225 / 0.9);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    backdrop-filter: blur(14px) saturate(1.4);
+    view-transition-name: app-tabs;
+  }
+  .app-tabs a {
+    position: relative;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 4px;
+    min-height: 44px;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .app-tabs a svg {
+    transition: transform 0.25s var(--ease-out);
+  }
+  .app-tabs a:active svg {
+    transform: scale(0.88);
+  }
+  .app-tabs a[aria-current="page"] {
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .app-tabs a[aria-current="page"]::before {
+    content: "";
+    position: absolute;
+    top: -1.5px;
+    inset-inline: 22%;
+    height: 3px;
+    background: var(--signal);
+  }
+
+  /* sticky "Reserve a slot" pill, in thumb reach above the tabs */
+  .app-reserve {
+    position: fixed;
+    inset-inline: var(--page-pad);
+    bottom: calc(var(--app-tabs-h) + var(--safe-bottom) + 12px);
+    z-index: 39;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 52px;
+    padding: 0 20px;
+    background: var(--ink);
+    color: var(--paper);
+    font-weight: 600;
+    font-size: 15px;
+    box-shadow: 0 12px 28px -14px rgb(0 0 0 / 0.6);
+    translate: 0 calc(100% + 120px);
+    transition: translate 0.35s var(--ease-out);
+    view-transition-name: app-reserve;
+  }
+  .app-reserve[data-show] {
+    translate: 0 0;
+  }
+  .app-reserve svg {
+    color: var(--signal);
+  }
+  [dir="rtl"] .app-reserve svg {
+    scale: -1 1;
+  }
+
+  .app-toast {
+    position: fixed;
+    inset-inline: 0;
+    bottom: calc(var(--app-tabs-h) + var(--safe-bottom) + 76px);
+    z-index: 41;
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 10px 16px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    opacity: 0;
+    translate: 0 8px;
+    transition:
+      opacity 0.2s,
+      translate 0.2s;
+    pointer-events: none;
+  }
+  .app-toast[data-show] {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  /* contact screen */
+  .contact-app {
+    padding-top: 36px;
+  }
+  .contact-app__kicker {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--signal-ink);
+  }
+  .contact-app__title {
+    margin: 10px 0 0;
+    font-size: 40px;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .contact-app__lead {
+    margin: 14px 0 0;
+    color: var(--muted);
+    font-size: 16px;
+    line-height: 1.5;
+  }
+  .contact-app__list {
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1.5px solid var(--ink);
+  }
+  .contact-app__list li {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .contact-app__list a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 2px 12px;
+    min-height: 68px;
+    padding-block: 12px;
+  }
+  .contact-app__list a:active {
+    background: rgb(17 17 17 / 0.05);
+  }
+  .contact-app__label {
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .contact-app__value {
+    grid-row: 2;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--muted-2);
+    overflow-wrap: anywhere;
+  }
+  .contact-app__list svg {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    color: var(--signal-ink);
+  }
+  [dir="rtl"] .contact-app__list svg {
+    scale: -1 1;
+  }
+  .contact-app__actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .contact-app__actions .btn {
+    justify-content: center;
+    min-height: 52px;
+    padding: 12px;
+  }
+  .contact-app__note {
+    margin: 10px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--muted-2);
+  }
+}
+
+@keyframes app-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* tab switch: slide in the direction of travel; bars stay put */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.32s;
+  animation-timing-function: var(--ease-out);
+}
+html[data-nav="fwd"]::view-transition-old(root) {
+  animation-name: app-out-left;
+}
+html[data-nav="fwd"]::view-transition-new(root) {
+  animation-name: app-in-right;
+}
+html[data-nav="back"]::view-transition-old(root) {
+  animation-name: app-out-right;
+}
+html[data-nav="back"]::view-transition-new(root) {
+  animation-name: app-in-left;
+}
+@keyframes app-out-left {
+  to {
+    opacity: 0;
+    translate: -18% 0;
+  }
+}
+@keyframes app-in-right {
+  from {
+    opacity: 0;
+    translate: 24% 0;
+  }
+}
+@keyframes app-out-right {
+  to {
+    opacity: 0;
+    translate: 18% 0;
+  }
+}
+@keyframes app-in-left {
+  from {
+    opacity: 0;
+    translate: -24% 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .app-bar__status i {
+    animation: none;
+  }
+  .app-reserve,
+  .app-toast {
+    transition: none;
+  }
+}
+@media (max-width: 767px) {
+  /* in the app each screen starts right under the app bar */
+  html[data-app] .screen > .sheet:first-child {
+    padding-top: 28px;
+  }
+  html[data-app] .screen .sheet + .sheet {
+    padding-top: 72px;
+  }
+}
+
+/* ── Hero on phones: portrait first, tappable hotspots, callout sheet, tilt ── */
+.hotspot,
+.tilt-chip {
+  display: none;
+}
+@media (max-width: 767px) {
+  html[data-app] .hero {
+    padding-top: 12px;
+    gap: 8px;
+  }
+  html[data-app] .hero .stage-wrap {
+    order: -1;
+  }
+  html[data-app] .hero .callouts {
+    display: none;
+  }
+  html[data-app] .hotspot {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    translate: -50% -50%;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  /* small visible dot + number tag; the button itself is the 48px tap area */
+  html[data-app] .hotspot::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--signal);
+    box-shadow: 0 0 0 3px rgb(233 231 225 / 0.75);
+    transition: scale 0.2s var(--ease-out);
+  }
+  html[data-app] .hotspot span {
+    position: absolute;
+    top: 2px;
+    left: 34px;
+    padding: 1px 4px;
+    background: var(--paper);
+    color: var(--signal-ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  html[data-app] .hotspot:active::before {
+    scale: 0.8;
+  }
+  /* the svg dots + numbers sit under the hotspots */
+  html[data-app] .stage .dot,
+  html[data-app] .stage .dot-num {
+    display: none;
+  }
+  html[data-app] .stage .ping {
+    stroke-width: 2;
+  }
+
+  .tilt-chip {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    margin: 4px auto 0;
+    padding: 0 16px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* gyro / drag tilt */
+  .stage-wrap:is([data-tilt="on"], [data-tilt="drag"]) .stage {
+    transform: perspective(900px) rotateY(calc(var(--px, 0) * 7deg)) rotateX(calc(var(--py, 0) * -5deg));
+    transition: transform 0.25s var(--ease-out);
+  }
+  .stage-wrap:is([data-tilt="on"], [data-tilt="drag"]) .stage__layer {
+    transition-duration: 0.25s;
+  }
+  .stage-wrap .stage {
+    touch-action: pan-y;
+  }
+}
+
+/* callout bottom sheet */
+.csheet {
+  position: fixed;
+  inset: auto 0 0;
+  width: 100%;
+  max-width: 560px;
+  max-height: none;
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  overflow: visible;
+}
+.csheet::backdrop {
+  background: rgb(17 17 17 / 0.28);
+  animation: csheet-fade 0.25s var(--ease-out);
+}
+.csheet__panel {
+  position: relative;
+  padding: 10px var(--page-pad) calc(20px + env(safe-area-inset-bottom, 0px));
+  border-top: 1.5px solid var(--ink);
+  background: var(--paper);
+  box-shadow: 0 -18px 40px -24px rgb(0 0 0 / 0.5);
+  touch-action: none;
+  animation: csheet-up 0.32s var(--ease-out);
+  transition: translate 0.25s var(--ease-out);
+}
+.csheet[data-closing] .csheet__panel {
+  translate: 0 110% !important;
+  transition: translate 0.2s ease-in;
+}
+.csheet[data-closing]::backdrop {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.csheet__handle {
+  display: block;
+  width: 44px;
+  height: 4px;
+  margin: 0 auto 6px;
+  border-radius: 2px;
+  background: var(--hairline);
+}
+.csheet__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.csheet__count {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--signal-ink);
+}
+.csheet__close,
+.csheet__nav button {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-inline-end: -12px;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.csheet__name {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+}
+.csheet__text {
+  margin: 10px 0 0;
+  min-height: 2.3em;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.csheet__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 16px;
+  border-top: 1px solid var(--hairline);
+}
+.csheet__nav button:first-child {
+  margin-inline: -12px 0;
+}
+[dir="rtl"] .csheet__nav svg {
+  scale: -1 1;
+}
+.csheet__dots {
+  display: flex;
+  gap: 8px;
+}
+.csheet__dots i {
+  width: 18px;
+  height: 3px;
+  background: var(--hairline);
+  transition: background 0.2s;
+}
+.csheet__dots i[data-on] {
+  background: var(--signal);
+}
+@keyframes csheet-up {
+  from {
+    translate: 0 100%;
+  }
+}
+@keyframes csheet-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .csheet__panel,
+  .csheet::backdrop {
+    animation: none;
+  }
+}
