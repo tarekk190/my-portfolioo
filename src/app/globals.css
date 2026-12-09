@@ -1428,3 +1428,68 @@ html[data-js] [data-reveal]:not([data-inview]) .r-stamp {
 .case-pager__link--next {
   text-align: end;
 }
+
+/* ───────────────────────── Certification log ───────────────────────── */
+.certlog {
+  display: grid;
+  gap: clamp(40px, 6vw, 64px);
+  margin: clamp(48px, 6vw, 72px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.cert__grid {
+  display: grid;
+  gap: 24px;
+  padding-top: 24px;
+}
+@media (min-width: 1024px) {
+  .cert__grid {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 40px;
+  }
+}
+.cert__inst {
+  margin: 0;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-weight: 700;
+}
+.cert__alt {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+.cert__ar {
+  font-family: "Segoe UI", "Noto Sans Arabic", "Geeza Pro", system-ui, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink);
+}
+.cert__note {
+  margin: 18px 0 0;
+  max-width: 52ch;
+  font-family: var(--font-serif);
+  font-size: clamp(22px, 2.6vw, 28px);
+  line-height: 1.2;
+}
+.cert__side .report__table {
+  margin-top: 0;
+}
+.cert__hours {
+  margin-top: 4px;
+}
+.cert__proof {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px 28px;
+  margin-top: 24px;
+}
+.cert__proof .stamp {
+  margin: 0;
+}

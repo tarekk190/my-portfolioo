@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import type { FieldTest, SiteContent } from "@/content/content";
 import MediaFrame from "./MediaFrame";
-import Stamp from "./Stamp";
+import Stamp, { testStamp } from "./Stamp";
 
 type Labels = SiteContent["fieldTestsSection"]["labels"];
 
@@ -119,7 +119,7 @@ export default function ReportCard({
             )}
           </dl>
 
-          <Stamp test={test} className="r-stamp" />
+          <Stamp {...testStamp(test)} className="r-stamp" />
 
           <div className="report__links">
             <Link href={href} className="btn btn--solid">

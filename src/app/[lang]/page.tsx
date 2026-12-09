@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Hero from "@/components/hero/Hero";
 import Specs from "@/components/specs/Specs";
 import FieldTests from "@/components/fieldtests/FieldTests";
+import Education from "@/components/education/Education";
 import { getContent, isEnabledLocale } from "@/i18n/config";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -14,6 +15,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
       <Hero c={c} />
       <Specs c={c} />
       <FieldTests c={c} lang={lang} />
+      <Education c={c} />
     </main>
   );
 }

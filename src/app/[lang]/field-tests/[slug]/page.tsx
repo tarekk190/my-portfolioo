@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import MediaFrame from "@/components/fieldtests/MediaFrame";
-import Stamp from "@/components/fieldtests/Stamp";
+import Stamp, { testStamp } from "@/components/fieldtests/Stamp";
 import { enabledLocales, getContent, isEnabledLocale } from "@/i18n/config";
 
 export const dynamicParams = false;
@@ -149,7 +149,7 @@ export default async function FieldTestPage({ params }: PageProps<"/[lang]/field
             <p className="sheet-head__lead">{test.summary}</p>
           </div>
           <div className="case-head__side">
-            <Stamp test={test} />
+            <Stamp {...testStamp(test)} />
             <dl className="report__table">
               <div>
                 <dt>{L.environment}</dt>

@@ -8,6 +8,15 @@
  * Search for "TODO" to find everything that still needs your input.
  */
 
+/** Official Digilians hour breakdown (562h). Used by Specs and the Certification log. */
+export const digiliansHours: [string, number][] = [
+  ["Technical", 254],
+  ["Freelancing", 64],
+  ["Soft skills", 64],
+  ["Leadership", 40],
+  ["English", 140],
+];
+
 export const links = {
   email: "tarekhelal191@gmail.com",
   whatsapp: "https://wa.me/201211188849",
@@ -90,7 +99,7 @@ export const content = {
   },
 
   /** Shared section chrome: "SHEET 02 / 07" etc. */
-  sheets: 7,
+  sheets: 8,
 
   specs: {
     sheet: 2,
@@ -150,13 +159,7 @@ export const content = {
         value: 562,
         suffix: "",
         label: "training hours (Digilians)",
-        breakdown: [
-          ["Technical", 254],
-          ["Freelancing", 64],
-          ["Soft skills", 64],
-          ["Leadership", 40],
-          ["English", 140],
-        ] as [string, number][],
+        breakdown: digiliansHours,
       },
     ],
   },
@@ -387,6 +390,71 @@ export const content = {
       caseStudy: { problem: "", decisions: [], result: null, next: [] },
     },
   ] satisfies FieldTest[] as FieldTest[],
+
+  /**
+   * Education & training — the "Certification log".
+   * `cert` is the file name WITHOUT extension in public/certs/. The site looks for
+   * .pdf, .jpg, .jpeg, .png or .webp at build time; the VERIFIED stamp and the
+   * "View credential" button appear only when the file exists.
+   */
+  education: {
+    sheet: 4,
+    kicker: "Certification log",
+    title: "Education & training",
+    lead: "Not the usual path,",
+    leadItalic: "and that's the point.",
+    labels: {
+      entry: "Log entry",
+      credential: "Credential",
+      track: "Track",
+      dates: "Dates",
+      hours: "Hours",
+      status: "Status",
+      verified: "Verified",
+      onFile: "Certificate on file",
+      selfReported: "Self-reported",
+      viewCredential: "View credential",
+      hoursBreakdown: "562 hours · official breakdown",
+    },
+    entries: [
+      {
+        id: "LOG-03",
+        institution: "Digilians Initiative",
+        institutionAlt: "Digital Pioneers",
+        institutionAr: "الرواد الرقميون",
+        credential: "Full-Stack Track (MERN)",
+        dates: "Jan 31 – Jun 18, 2026",
+        hours: 562,
+        hoursBreakdown: true,
+        note: "Six months of full-stack engineering, plus freelancing, leadership, soft skills and professional English.",
+        cert: "digilians",
+      },
+      {
+        id: "LOG-02",
+        institution: "Route Academy",
+        institutionAlt: null,
+        institutionAr: null,
+        credential: "Front-End Development Diploma",
+        dates: "2024 – 2025",
+        hours: null, // TODO: add if the diploma lists total hours
+        hoursBreakdown: false,
+        note: "Where I learned to code professionally: modern JavaScript, React and production UI.",
+        cert: "route",
+      },
+      {
+        id: "LOG-01",
+        institution: "Tanta University",
+        institutionAlt: "Faculty of Commerce",
+        institutionAr: null,
+        credential: "Bachelor of Commerce",
+        dates: "2023",
+        hours: null,
+        hoursBreakdown: false,
+        note: "Not a software degree, and that's a strength: I came from business, so I think in scope, budget and users, not just code.",
+        cert: "tanta", // optional: add public/certs/tanta.(pdf|jpg) to show it as verified
+      },
+    ],
+  },
 
   changelog: [
     {
