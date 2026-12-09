@@ -1860,3 +1860,33 @@ html:not([data-js]) .td__hint,
   gap: 12px;
   margin-top: 24px;
 }
+
+/* phone screens: up to four portrait screens, side by side, in matching device frames */
+.frame[data-device="phone"] .frame__media {
+  background: #d3d0c7;
+}
+.frame__phones {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4%;
+  padding: 3.5% 5%;
+}
+.frame__phone {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 450 / 930;
+  border: clamp(3px, 0.55cqi, 7px) solid #111;
+  border-radius: clamp(10px, 2.4cqi, 28px);
+  background: #000;
+  overflow: hidden;
+  box-shadow: 0 10px 24px -12px rgb(0 0 0 / 0.45);
+}
+.frame[data-device="phone"] .frame__media {
+  container-type: inline-size;
+}
+.frame[data-device="phone"] .frame__img {
+  object-position: top center;
+}

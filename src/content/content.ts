@@ -44,7 +44,8 @@ export type FieldTest = {
   repo: string | null;
   /** App store links for mobile apps. */
   stores?: { appStore: string | null; googlePlay: string | null };
-  media: { hero: string | null; gallery: string[] };
+  /** `device: "phone"` shows portrait app screens side by side in phone frames. */
+  media: { hero: string | null; gallery: string[]; device?: "browser" | "phone" };
   caseStudy: {
     problem: string;
     decisions: string[];
@@ -331,7 +332,7 @@ export const content = {
       slug: "px-league",
       published: true,
       name: "PX League",
-      category: "Mobile app · Solo product",
+      category: "Mobile app · iOS + Android", // TODO: own product or client (freelance)? user answered both
       summary:
         "A football predictions app: follow live matches, predict results, join public or private leagues and climb the leaderboard.",
       highlights: [
@@ -353,7 +354,11 @@ export const content = {
         appStore: "https://apps.apple.com/sa/app/px-league/id6806053831?l=ar",
         googlePlay: "https://play.google.com/store/apps/details?id=com.pxleague.app",
       },
-      media: { hero: null, gallery: [] }, // TODO: screenshots → /projects/ft-004/hero.webp (+ gallery)
+      media: {
+        device: "phone",
+        hero: "/projects/ft-004/ft-004-01.webp",
+        gallery: ["/projects/ft-004/ft-004-02.webp", "/projects/ft-004/ft-004-03.webp", "/projects/ft-004/ft-004-04.webp"],
+      },
       caseStudy: {
         problem:
           "Users need to follow live match events (scores, results, predictions and leaderboards) as they happen. After launch, users reported that live events and in-app updates weren't arriving reliably for many of them. For a predictions app, that's the core experience breaking.",

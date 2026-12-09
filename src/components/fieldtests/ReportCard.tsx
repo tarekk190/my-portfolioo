@@ -49,11 +49,11 @@ export default function ReportCard({
 
   // Cycle through the screenshots while active.
   useEffect(() => {
-    if (!active || frames.length < 2) return;
+    if (!active || frames.length < 2 || test.media.device === "phone") return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = window.setInterval(() => setIndex((i) => (i + 1) % frames.length), 1400);
     return () => window.clearInterval(t);
-  }, [active, frames.length]);
+  }, [active, frames.length, test.media.device]);
 
   const isLive = test.stamp === "PASSED";
 
@@ -84,6 +84,7 @@ export default function ReportCard({
           active={active}
           armed={armed}
           index={index}
+          device={test.media.device}
           pendingLabel={labels.mediaPending}
           pendingPath={`/public/projects/${test.id.toLowerCase()}/hero.webp`}
           sizes="(min-width: 1360px) 760px, (min-width: 1024px) 56vw, 100vw"

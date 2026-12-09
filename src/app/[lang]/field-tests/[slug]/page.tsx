@@ -132,7 +132,9 @@ export default async function FieldTestPage({ params }: PageProps<"/[lang]/field
     {
       key: "screens",
       title: S.screens,
-      body: test.media.gallery.length ? (
+      // phone screens are all shown in the hero frame
+      ...(test.media.device === "phone" ? { devOnly: true } : {}),
+      body: test.media.gallery.length && test.media.device !== "phone" ? (
         <div className="case-gallery">
           {test.media.gallery.map((src, i) => (
             <MediaFrame
@@ -232,7 +234,14 @@ export default async function FieldTestPage({ params }: PageProps<"/[lang]/field
 
       <div className="case-hero">
         <MediaFrame
-          frames={test.media.hero ? [test.media.hero] : []}
+          frames={
+            test.media.device === "phone"
+              ? [test.media.hero, ...test.media.gallery].filter((f): f is string => !!f)
+              : test.media.hero
+                ? [test.media.hero]
+                : []
+          }
+          device={test.media.device}
           alt={`${test.name}: main screen`}
           caption={`${L.figure} ${sheet}.${index + 1}.1 — ${test.name}`}
           active
