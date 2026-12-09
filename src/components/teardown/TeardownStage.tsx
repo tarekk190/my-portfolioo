@@ -2,7 +2,8 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { tick } from "../app/haptics";
 import { gsap } from "@/lib/gsap";
 import type { SiteContent } from "@/content/content";
 
@@ -16,11 +17,33 @@ type Teardown = SiteContent["teardown"];
  */
 export default function TeardownStage({ t, href, hero }: { t: Teardown; href: string; hero: string | null }) {
   const root = useRef<HTMLDivElement>(null);
+  /** Phones: no scroll-jacking. A static exploded stack you step through. */
+  const [steps, setSteps] = useState(false);
+  const [step, setStep] = useState(0);
+  const swipe = useRef<number | null>(null);
+  const n = t.layers.length;
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 767px)");
+    const sync = () => setSteps(mq.matches);
+    const id = requestAnimationFrame(sync);
+    mq.addEventListener("change", sync);
+    return () => {
+      cancelAnimationFrame(id);
+      mq.removeEventListener("change", sync);
+    };
+  }, []);
+
+  const goTo = (k: number) => {
+    setStep((k + n) % n);
+    tick();
+  };
 
   useEffect(() => {
     const el = root.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    delete el.dataset.static;
+    if (steps || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       el.dataset.static = "";
       return;
     }
@@ -68,15 +91,38 @@ export default function TeardownStage({ t, href, hero }: { t: Teardown; href: st
     }, el);
 
     return () => ctx.revert();
-  }, []);
+  }, [steps]);
 
   return (
-    <div ref={root} className="td">
+    <div
+      ref={root}
+      className="td"
+      data-steps={steps ? "" : undefined}
+      data-active={steps ? t.layers[step].id : undefined}
+    >
       <div className="td__sticky">
-        <div className="td__scene" aria-hidden="true">
+        <div
+          className="td__scene"
+          aria-hidden="true"
+          onPointerDown={(e) => {
+            if (steps) swipe.current = e.clientX;
+          }}
+          onPointerUp={(e) => {
+            if (!steps || swipe.current == null) return;
+            const dx = e.clientX - swipe.current;
+            swipe.current = null;
+            if (Math.abs(dx) > 40) goTo(step + (dx < 0 ? 1 : -1));
+          }}
+        >
           <div className="td__stack">
             {t.layers.map((layer, i) => (
-              <div key={layer.id} className="td__layer" data-id={layer.id} style={{ "--i": i } as CSSProperties}>
+              <div
+                key={layer.id}
+                className="td__layer"
+                data-id={layer.id}
+                data-above={steps && i < step ? "" : undefined}
+                style={{ "--i": i } as CSSProperties}
+              >
                 <span className="td__tag">
                   {t.sheet}.{i + 1} {layer.name}
                 </span>
@@ -112,6 +158,23 @@ export default function TeardownStage({ t, href, hero }: { t: Teardown; href: st
 
         <div className="td__side">
           <p className="td__hint mono">{t.scrollHint}</p>
+          {steps && (
+            <div className="td__stepper">
+              <button type="button" onClick={() => goTo(step - 1)} aria-label={t.prevLayer}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M19 12H5M10.5 6.5 5 12l5.5 5.5" />
+                </svg>
+              </button>
+              <p aria-live="polite">
+                {t.sheet}.{step + 1} <span>/ {t.sheet}.{n}</span>
+              </p>
+              <button type="button" onClick={() => goTo(step + 1)} aria-label={t.nextLayer}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+                  <path d="M5 12h14M13.5 6.5 19 12l-5.5 5.5" />
+                </svg>
+              </button>
+            </div>
+          )}
           <ol className="td__labels">
             {t.layers.map((layer, i) => (
               <li key={layer.id} className="td__label" data-id={layer.id}>

@@ -2,6 +2,7 @@ import type { SiteContent } from "@/content/content";
 import SectionHead from "../SectionHead";
 import Reveal from "../Reveal";
 import ReportCard from "./ReportCard";
+import ReportsTrack from "./ReportsTrack";
 
 export default function FieldTests({ c, lang }: { c: SiteContent; lang: string }) {
   const s = c.fieldTestsSection;
@@ -18,7 +19,7 @@ export default function FieldTests({ c, lang }: { c: SiteContent; lang: string }
         lead={s.lead}
         leadItalic={s.leadItalic}
       />
-      <div className="reports">
+      <ReportsTrack count={tests.length} label={s.title}>
         {tests.map((t, i) => (
           <Reveal key={t.id} className="report-wrap" threshold={0.15}>
             <ReportCard
@@ -29,7 +30,7 @@ export default function FieldTests({ c, lang }: { c: SiteContent; lang: string }
             />
           </Reveal>
         ))}
-      </div>
+      </ReportsTrack>
     </section>
   );
 }

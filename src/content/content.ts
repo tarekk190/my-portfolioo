@@ -215,6 +215,7 @@ export const content = {
       previous: "Previous report",
       pending: "Pending: to be documented",
       nextTag: "Next revision",
+      close: "Close report",
       appStore: "App Store",
       googlePlay: "Google Play",
       issue: "Issue",
@@ -473,6 +474,8 @@ export const content = {
     caption: "Subject: FT-003 Omnibuy · schematic, simplified",
     readReport: "Read the report",
     scrollHint: "Scroll to take it apart",
+    prevLayer: "Previous layer",
+    nextLayer: "Next layer",
     layers: [
       {
         id: "interface",

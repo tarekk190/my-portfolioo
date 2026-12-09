@@ -112,6 +112,14 @@ export default function AppShell({ c }: { c: SiteContent }) {
   useEffect(() => {
     const onClick = (e: MouseEvent) => {
       if (!isApp() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey) return;
+      const link = (e.target as Element).closest?.("a[href]") as HTMLAnchorElement | null;
+      if (link?.pathname.includes("/field-tests/")) {
+        tick();
+        try {
+          sessionStorage.setItem("th01:from-app", "1");
+        } catch {}
+        return;
+      }
       const a = (e.target as Element).closest?.("a[href*='#']") as HTMLAnchorElement | null;
       if (!a || a.target || a.origin !== location.origin || a.pathname !== location.pathname || !a.hash) return;
       e.preventDefault();

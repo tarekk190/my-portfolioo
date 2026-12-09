@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import MediaFrame from "@/components/fieldtests/MediaFrame";
 import Stamp, { testStamp } from "@/components/fieldtests/Stamp";
+import CaseSheetBar from "@/components/fieldtests/CaseSheetBar";
 import { enabledLocales, getContent, isEnabledLocale } from "@/i18n/config";
 
 export const dynamicParams = false;
@@ -157,6 +158,7 @@ export default async function FieldTestPage({ params }: PageProps<"/[lang]/field
 
   return (
     <main id="main" className="case">
+      <CaseSheetBar title={`${test.id} · ${L.report}`} closeLabel={L.close} home={`/${lang}`} />
       <Link href={`/${lang}#field-tests`} className="case-back th-link">
         <span aria-hidden="true">←</span> {L.back}
       </Link>
