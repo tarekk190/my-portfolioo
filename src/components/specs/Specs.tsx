@@ -4,6 +4,7 @@ import SectionHead from "../SectionHead";
 import Reveal from "../Reveal";
 import CountUp from "./CountUp";
 import HoursBreakdown from "./HoursBreakdown";
+import SpecsPicker from "./SpecsPicker";
 
 const d = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
@@ -44,6 +45,8 @@ export default function Specs({ c }: { c: SiteContent }) {
           </div>
         ))}
       </Reveal>
+
+      <SpecsPicker specs={specs} />
 
       <Reveal className="spec-sheet" threshold={0.1}>
         <span className="spec-sheet__scan" aria-hidden="true" />

@@ -518,6 +518,7 @@ export const content = {
     lead: "Not the usual path,",
     leadItalic: "and that's the point.",
     labels: {
+      details: "Details",
       entry: "Log entry",
       credential: "Credential",
       track: "Track",

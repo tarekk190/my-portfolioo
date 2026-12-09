@@ -2539,14 +2539,14 @@ html[data-nav="back"]::view-transition-new(root) {
     line-height: 1.5;
   }
   /* details live in the case study; the card keeps what helps you decide to open it */
-  html[data-app] .report__table > div:not(:last-child) {
+  html[data-app] .report .report__table > div:not(:last-child) {
     display: none;
   }
-  html[data-app] .report__table {
+  html[data-app] .report .report__table {
     margin-top: 14px;
     font-size: 13px;
   }
-  html[data-app] .report__table > div {
+  html[data-app] .report .report__table > div {
     grid-template-columns: 64px minmax(0, 1fr);
     gap: 10px;
   }
@@ -2753,4 +2753,161 @@ html[data-nav="back"]::view-transition-new(root) {
 }
 .td[data-steps] .td__layer[data-above] {
   opacity: 0.08;
+}
+
+/* ── Specs + Training on phones: module tabs, compact stats, accordion log ── */
+.spicker,
+.cert__toggle,
+.cert__chip {
+  display: none;
+}
+@media (max-width: 767px) {
+  /* stats: two small tiles, the 562 tile full width with its breakdown */
+  html[data-app] .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 16px;
+  }
+  html[data-app] .stat:last-child {
+    grid-column: 1 / -1;
+  }
+  html[data-app] .stat__value {
+    font-size: 56px;
+  }
+
+  html[data-app] .spec-sheet {
+    display: none;
+  }
+  html[data-app] .spicker {
+    display: block;
+    margin-top: 32px;
+  }
+  .spicker__tabs {
+    display: flex;
+    gap: 8px;
+    margin-inline: calc(var(--page-pad) * -1);
+    padding: 2px var(--page-pad) 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .spicker__tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .spicker__tabs button {
+    flex: none;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: none;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background 0.2s,
+      color 0.2s;
+  }
+  .spicker__tabs button[aria-selected="true"] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .spicker__card {
+    padding: 20px 0 8px;
+    border-top: 1.5px solid var(--ink);
+    border-bottom: 1px solid var(--hairline);
+    touch-action: pan-y;
+    min-height: 260px;
+  }
+  .spicker__idx {
+    margin: 0;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--signal-ink);
+  }
+  .spicker__idx span {
+    color: var(--muted-2);
+  }
+  .spicker__name {
+    margin: 6px 0 0;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+  }
+  .spicker__label {
+    margin: 20px 0 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted-2);
+  }
+  .spicker__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .spicker__chips li {
+    padding: 8px 12px;
+    border: 1px solid var(--hairline);
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .spicker__chips--daily li {
+    border-color: var(--ink);
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  /* certification log as an accordion */
+  html[data-app] .cert__head {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  html[data-app] .cert__toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 48px;
+    height: 48px;
+    margin: -4px -12px 0 0;
+    border: 0;
+    background: none;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  html[data-app] .cert__toggle svg {
+    transition: rotate 0.25s var(--ease-out);
+  }
+  html[data-app] .cert__toggle[aria-expanded="true"] svg {
+    rotate: 45deg;
+  }
+  html[data-app] .cert__chip {
+    display: inline-block;
+    margin: 10px 0 0;
+    padding: 4px 10px;
+    border: 1px solid var(--muted-2);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  html[data-app] .cert__chip[data-verified] {
+    border: 2px double var(--ink);
+    color: var(--ink);
+  }
+  html[data-app] .cert:not([data-open]) :is(.cert__note, .cert__side) {
+    display: none;
+  }
+  html[data-app] .cert .report__bar > span:last-child {
+    display: none;
+  }
 }

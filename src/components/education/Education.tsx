@@ -5,6 +5,7 @@ import SectionHead from "../SectionHead";
 import Reveal from "../Reveal";
 import Stamp from "../fieldtests/Stamp";
 import HoursBreakdown from "../specs/HoursBreakdown";
+import CertToggle from "./CertToggle";
 
 export default function Education({ c }: { c: SiteContent }) {
   const e = c.education;
@@ -37,7 +38,17 @@ export default function Education({ c }: { c: SiteContent }) {
 
                 <div className="cert__grid r-item" style={{ "--d": `${i * 0.05}s` } as CSSProperties}>
                   <div className="cert__main">
-                    <h3 className="cert__inst">{entry.institution}</h3>
+                    <div className="cert__head">
+                      <h3 className="cert__inst">{entry.institution}</h3>
+                      <CertToggle
+                        controls={`${entry.id}-note ${entry.id}-side`}
+                        label={`${L.details}: ${entry.institution}`}
+                        defaultOpen={i === 0}
+                      />
+                    </div>
+                    <p className="cert__chip" data-verified={cert ? "" : undefined}>
+                      {cert ? L.verified : entry.dates}
+                    </p>
                     {(entry.institutionAlt || entry.institutionAr) && (
                       <p className="cert__alt">
                         {entry.institutionAlt}
@@ -49,10 +60,12 @@ export default function Education({ c }: { c: SiteContent }) {
                         )}
                       </p>
                     )}
-                    <p className="cert__note">{entry.note}</p>
+                    <p id={`${entry.id}-note`} className="cert__note">
+                      {entry.note}
+                    </p>
                   </div>
 
-                  <div className="cert__side">
+                  <div id={`${entry.id}-side`} className="cert__side">
                     <dl className="report__table">
                       <div>
                         <dt>{L.credential}</dt>
