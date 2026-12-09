@@ -392,13 +392,56 @@ export const content = {
   ] satisfies FieldTest[] as FieldTest[],
 
   /**
+   * Teardown: an exploded view of one field test. Only confirmed facts:
+   * every label below comes from FT-003's stack and highlights.
+   */
+  teardown: {
+    sheet: 4,
+    kicker: "Teardown",
+    title: "Teardown",
+    lead: "Every layer,",
+    leadItalic: "built and owned.",
+    subject: "FT-003",
+    caption: "Subject: FT-003 Omnibuy · schematic, simplified",
+    readReport: "Read the report",
+    scrollHint: "Scroll to take it apart",
+    layers: [
+      {
+        id: "interface",
+        name: "Interface",
+        stack: "Next.js · TypeScript",
+        text: "A storefront in English and Arabic, with full RTL support.",
+      },
+      {
+        id: "components",
+        name: "Components",
+        stack: "React",
+        text: "Catalog, filters, wishlists, ratings and a persistent cart drawer.",
+        parts: ["Search", "Filters", "Product grid", "Ratings", "Wishlist", "Cart drawer"],
+      },
+      {
+        id: "api",
+        name: "API",
+        stack: "Node.js · Express",
+        text: "The REST API layer behind the storefront.",
+      },
+      {
+        id: "data",
+        name: "Data",
+        stack: "MongoDB",
+        text: "The document database behind the API.",
+      },
+    ],
+  },
+
+  /**
    * Education & training — the "Certification log".
    * `cert` is the file name WITHOUT extension in public/certs/. The site looks for
    * .pdf, .jpg, .jpeg, .png or .webp at build time; the VERIFIED stamp and the
    * "View credential" button appear only when the file exists.
    */
   education: {
-    sheet: 4,
+    sheet: 5,
     kicker: "Certification log",
     title: "Education & training",
     lead: "Not the usual path,",
