@@ -1,374 +1,605 @@
 @import "tailwindcss";
 
+/* ───────────────────────── TH-01 design system ───────────────────────── */
 :root {
-  --color-bg: #0a0a0a;
-  --color-bg-elevated: #131311;
-  --color-fg: #f3f3ee;
-  --color-muted: #8f8f89;
-  --color-muted-dim: #55554f;
-  --color-accent: #d9ff3f;
-  --color-accent-dim: #9fb82a;
-  --color-line: rgba(243, 243, 238, 0.1);
-  --font-display: "Avenir Next", "Segoe UI", "Helvetica Neue", ui-sans-serif,
-    system-ui, sans-serif;
-  --font-sans: "Segoe UI", ui-sans-serif, system-ui, -apple-system,
-    "Helvetica Neue", Arial, sans-serif;
-  /* Supporting technical layer only — project/service numbers, metadata,
-     labels, category names. Never body copy. See "monospace role", Phase 3. */
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas,
-    "Liberation Mono", monospace;
-  /* Site-wide signature easing (expo-out family), already used ad hoc via
-     inline arrays in GSAP/Framer Motion calls — formalized here as a real
-     Tailwind `ease-signature` utility and CSS var for raw-CSS use. */
-  --ease-signature: cubic-bezier(0.16, 1, 0.3, 1);
-  /* Fixed Navbar's real rendered height (py-5 padding + the 44px menu
-     button) — the single source of truth for keeping content clear of it,
-     see `scroll-padding-top` below. */
-  --navbar-height: 84px;
+  --paper: #e9e7e1;
+  --grid: #d9d6ce;
+  --ink: #111111;
+  --muted: #555555; /* 5.9:1 on paper */
+  --muted-2: #666666; /* 4.6:1 — replaces the reference's #777 (3.6:1) for AA */
+  --hairline: #c9c5bb;
+  --signal: #ff4f00; /* graphics, rules, dots, fills */
+  --signal-ink: #b83a00; /* orange for small text: 4.6:1 on paper (pure #FF4F00 is 2.6:1) */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-draw: cubic-bezier(0.6, 0, 0.2, 1);
+  --page-pad: clamp(20px, 3vw, 40px);
 }
 
 @theme inline {
-  --color-background: var(--color-bg);
-  --color-bg-elevated: var(--color-bg-elevated);
-  --color-foreground: var(--color-fg);
-  --color-muted: var(--color-muted);
-  --color-muted-dim: var(--color-muted-dim);
-  --color-accent: var(--color-accent);
-  --color-accent-dim: var(--color-accent-dim);
-  --color-line: var(--color-line);
-  --font-display: var(--font-display);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --ease-signature: var(--ease-signature);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-hairline: var(--hairline);
+  --color-signal: var(--signal);
+  --color-signal-ink: var(--signal-ink);
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
 html {
-  background: var(--color-bg);
-  color-scheme: dark;
-  /* Global content-safe-area under the fixed Navbar: any anchor-jump
-     (URL fragment, Lenis scrollTo, browser back/forward) lands with this
-     much clearance instead of tucking the target under the header. Pure
-     scroll-snapping metadata — doesn't shift layout or affect GSAP/Lenis
-     scroll-position math. */
-  scroll-padding-top: var(--navbar-height);
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--color-bg);
-  color: var(--color-fg);
+  margin: 0;
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 40px 40px;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
 }
 
-@media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: none;
-  }
-  a,
-  button {
-    cursor: none;
-  }
+a {
+  color: inherit;
+  text-decoration: none;
 }
 
 ::selection {
-  background: var(--color-accent);
-  color: #0a0a0a;
+  background: var(--signal);
+  color: var(--ink);
 }
 
-* {
-  scrollbar-width: thin;
-  scrollbar-color: var(--color-muted-dim) transparent;
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: var(--color-muted-dim);
-}
-
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.025;
-  mix-blend-mode: overlay;
-  animation: grain-flicker 0.4s steps(2) infinite;
-}
-
-@keyframes grain-flicker {
-  0% {
-    opacity: 0.018;
-  }
-  50% {
-    opacity: 0.032;
-  }
-  100% {
-    opacity: 0.022;
-  }
-}
-
-.font-display {
-  font-family: var(--font-display);
-}
-
-.text-outline {
-  -webkit-text-stroke: 1px var(--color-fg);
-  color: transparent;
-}
-
-/*
- * Border language (Phase 4 foundation).
- * Default / at-rest borders: 1px hairline, `border border-line`.
- * Active / selected state: 1–2px accent, `border border-accent`
- *   (or `border-2 border-accent` where more emphasis is warranted).
- * Prefer directional borders (border-t / border-b) and the .bracket-frame
- * motif below over fully boxed cards. Avoid drop-shadows; where depth is
- * needed, use a thin accent outline-glow instead (see .bracket-frame).
- * Both `border-line` and `border-accent` are already valid Tailwind
- * utilities via the token mapping above — no extra classes needed for
- * the base cases.
- */
-
-/*
- * Inspector / corner-bracket motif (Phase 4 foundation).
- * The site's one recurring signature transition: four small accent-colored
- * corner brackets framing an element. Pure CSS, single pseudo-element,
- * no extra DOM. Not yet wired into any section — later phases opt in by
- * adding the "bracket-frame" class and toggling data-bracket.
- *
- * States:
- *   rest    — invisible (opacity 0)
- *   hover   — brackets fade in (also triggered by [data-bracket="active"])
- *   flash   — brief entrance animation via [data-bracket="flash"]
- * Reduced motion is handled by the existing global rule below, which
- * collapses the flash animation to a near-instant cut.
- */
-.bracket-frame {
-  position: relative;
-}
-
-.bracket-frame::before {
-  content: "";
+.skip-link {
   position: absolute;
-  inset: -6px;
-  pointer-events: none;
+  inset-inline-start: 12px;
+  top: -100px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.skip-link:focus {
+  top: 12px;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.th-container {
+  max-width: 1360px;
+  margin-inline: auto;
+}
+
+.th-page {
+  padding: 0 var(--page-pad) 40px;
+}
+
+/* ───────────────────────── Header ───────────────────────── */
+.th-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding-block: 22px;
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.th-header__brand {
+  font-weight: 500;
+}
+.th-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+}
+.th-header__nav a,
+.th-link {
+  transition: color 0.2s;
+}
+.th-header__nav a:hover,
+.th-link:hover {
+  color: var(--signal-ink);
+}
+@media (max-width: 767px) {
+  .th-header {
+    font-size: 11px;
+  }
+  .th-header__nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px 16px;
+  }
+}
+
+/* ───────────────────────── Hero ───────────────────────── */
+.hero {
+  display: grid;
+  gap: 40px;
+  padding-top: 48px;
+}
+@media (max-width: 1199px) {
+  .hero__copy {
+    max-width: 560px;
+  }
+}
+@media (min-width: 1200px) {
+  .hero {
+    grid-template-columns: clamp(320px, 32vw, 440px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.hero__kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--signal-ink);
+}
+.hero__kicker span {
+  color: var(--signal);
+}
+.hero__title {
+  margin: 16px 0 0;
+  font-size: clamp(84px, 26vw, 120px);
+  line-height: 0.85;
+  letter-spacing: -0.06em;
+  font-weight: 700;
+}
+.hero__serif {
+  margin: 18px 0 0;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(32px, 8.5vw, 40px);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+}
+.hero__serif em {
+  font-style: italic;
+}
+.hero__desc {
+  margin: 22px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.spec-table {
+  margin: 32px 0 0;
+  border-top: 1.5px solid var(--ink);
+  font-size: 14px;
+}
+.spec-table__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding-block: 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.spec-table__row:last-child {
+  border-bottom: 1.5px solid var(--ink);
+}
+.spec-table dt {
+  color: var(--muted-2);
+}
+.spec-table dd {
+  margin: 0;
+  font-weight: 600;
+  text-align: end;
+}
+.spec-table dd[data-accent] {
+  color: var(--signal-ink);
+}
+.spec-table dd[data-accent]::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 8px;
+  vertical-align: 1px;
+  border-radius: 50%;
+  background: var(--signal);
+  animation: led 2.4s ease-in-out infinite;
+}
+@keyframes led {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.hero__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 17px 26px;
+  font-weight: 600;
+  font-size: 15px;
+  border: 1.5px solid var(--ink);
+  transition:
+    background-color 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+.btn svg {
+  transition: transform 0.3s var(--ease-out);
+}
+.btn:hover svg {
+  transform: translateX(4px);
+}
+[dir="rtl"] .btn svg {
+  transform: scaleX(-1);
+}
+[dir="rtl"] .btn:hover svg {
+  transform: scaleX(-1) translateX(4px);
+}
+.btn--solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn--solid:hover {
+  background: var(--signal);
+  border-color: var(--signal);
+  color: var(--ink);
+}
+.btn--ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ── Product stage ──
+   Everything is drawn in the reference's 880×800 coordinate system and scaled
+   with container-query units (--u = one reference pixel). Below 600px of stage
+   width the "camera" crops to the portrait and the callouts become a list. */
+.stage-wrap {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  max-width: 880px;
+  margin-inline: auto;
+}
+.stage {
+  --u: calc(100cqi * 1.54386 / 880);
+  position: relative;
+  aspect-ratio: 570 / 790;
+  overflow: clip;
+}
+.stage__inner {
+  position: absolute;
+  top: 0;
+  left: -33.3333%;
+  width: 154.386%;
+  height: 101.2658%;
+}
+.stage__layer {
+  position: absolute;
+  inset: 0;
+  transition: translate 0.8s var(--ease-out);
+}
+.stage__layer--product {
+  translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px);
+}
+.stage__layer--frame {
+  translate: calc(var(--px, 0) * -4px) calc(var(--py, 0) * -3px);
+}
+.stage__layer > * {
+  position: absolute;
+}
+.stage__spot {
+  background: radial-gradient(circle closest-side at 50% 42%, #ffffff 0%, rgb(233 231 225 / 0.85) 60%, rgb(233 231 225 / 0) 100%);
+}
+.stage__portrait {
+  filter: grayscale(1) contrast(1.1);
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.stage__svg {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.stage__dim {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: max(9px, calc(11 * var(--u)));
+  white-space: nowrap;
+  background: var(--paper);
+  padding-inline: calc(8 * var(--u));
+}
+.stage__dim--v {
+  writing-mode: vertical-rl;
+  background: none;
+  padding: 0;
+}
+.stage__serial {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: max(9px, calc(11 * var(--u)));
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* leaders, dots, rings */
+.leader {
+  stroke: var(--signal);
+  stroke-width: 1.2;
+  fill: none;
+  transition: stroke-width 0.25s var(--ease-out);
+}
+.dot {
+  fill: var(--signal);
+}
+.ping {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.2;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping 1.8s ease-out infinite;
+  animation-delay: calc(1.3s + var(--i) * 0.5s);
   opacity: 0;
-  transition: opacity 300ms var(--ease-signature);
-  background-repeat: no-repeat;
-  background-image: linear-gradient(var(--color-accent), var(--color-accent)),
-    linear-gradient(var(--color-accent), var(--color-accent)),
-    linear-gradient(var(--color-accent), var(--color-accent)),
-    linear-gradient(var(--color-accent), var(--color-accent)),
-    linear-gradient(var(--color-accent), var(--color-accent)),
-    linear-gradient(var(--color-accent), var(--color-accent)),
-    linear-gradient(var(--color-accent), var(--color-accent)),
-    linear-gradient(var(--color-accent), var(--color-accent));
-  background-size:
-    1.5px 10px, 10px 1.5px,
-    1.5px 10px, 10px 1.5px,
-    1.5px 10px, 10px 1.5px,
-    1.5px 10px, 10px 1.5px;
-  background-position:
-    top left, top left,
-    top right, top right,
-    bottom left, bottom left,
-    bottom right, bottom right;
 }
-
-.bracket-frame:hover::before,
-.bracket-frame[data-bracket="active"]::before {
-  opacity: 1;
-}
-
-.bracket-frame[data-bracket="flash"]::before {
-  animation: bracket-flash 400ms var(--ease-signature) forwards;
-}
-
-@keyframes bracket-flash {
+@keyframes ping {
   0% {
-    opacity: 0;
-    inset: -2px;
-  }
-  40% {
+    transform: scale(1);
     opacity: 1;
   }
   100% {
-    opacity: 1;
-    inset: -6px;
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+.ring {
+  fill: rgb(255 79 0 / 0.07);
+  stroke: var(--signal);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  transform: scale(0.85);
+  transition:
+    opacity 0.3s var(--ease-out),
+    transform 0.45s var(--ease-out);
+  pointer-events: none;
+}
+.dot-num {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  fill: var(--signal-ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+}
+.stage-wrap[data-active="01"] [data-callout="01"],
+.stage-wrap[data-active="02"] [data-callout="02"],
+.stage-wrap[data-active="03"] [data-callout="03"],
+.stage-wrap[data-active="04"] [data-callout="04"] {
+  --on: 1;
+}
+[data-callout].leader {
+  stroke-width: calc(1.2 + var(--on, 0) * 1.1);
+}
+[data-callout].ring {
+  opacity: var(--on, 0);
+  transform: scale(calc(0.85 + var(--on, 0) * 0.15));
+}
+
+/* callouts — narrow: stacked list */
+.callouts {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0;
+  border-top: 1.5px solid var(--ink);
+}
+.callout {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 14px 0;
+  border: 0;
+  border-bottom: 1px solid var(--hairline);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: default;
+}
+.callout__name {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--signal-ink);
+}
+.callout__text {
+  display: block;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.wide-only {
+  display: none;
+}
+
+@container (min-width: 640px) {
+  .stage {
+    --u: calc(100cqi / 880);
+    aspect-ratio: 880 / 800;
+    overflow: visible;
+  }
+  .stage__inner {
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .narrow-only {
+    display: none;
+  }
+  .wide-only {
+    display: inline;
+  }
+  .callouts {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    border: 0;
+    pointer-events: none;
+    translate: calc(var(--px, 0) * 10px) calc(var(--py, 0) * 6px);
+    transition: translate 0.8s var(--ease-out);
+  }
+  .callouts li {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+  }
+  .callout {
+    padding: 0;
+    border: 0;
+    pointer-events: auto;
+  }
+  .callout__name {
+    font-size: max(10px, calc(11 * var(--u)));
+  }
+  .callout__text {
+    font-size: max(13px, calc(15 * var(--u)));
   }
 }
 
-@keyframes marquee-left {
+/* ───────────────────────── Intro sequence (~1.5s) ─────────────────────────
+   Plays on the first view of the session. `[data-booted]` (set before paint by
+   the layout script) and prefers-reduced-motion turn it into a plain fade. */
+.i-up {
+  animation: i-up 0.9s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+}
+.i-fade {
+  animation: i-fade 0.6s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+}
+.i-draw {
+  stroke-dasharray: 1;
+  animation: i-draw 0.7s var(--ease-draw) both;
+  animation-delay: var(--d, 0s);
+}
+.i-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: i-pop 0.45s var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+}
+.i-type {
+  animation: i-type 0.45s both;
+  animation-timing-function: steps(var(--n, 12), end);
+  animation-delay: var(--d, 0s);
+}
+@keyframes i-up {
   from {
-    transform: translateX(0);
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+@keyframes i-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes i-draw {
+  from {
+    stroke-dashoffset: 1;
   }
   to {
-    transform: translateX(-50%);
+    stroke-dashoffset: 0;
   }
 }
-
-@keyframes marquee-right {
+@keyframes i-pop {
   from {
-    transform: translateX(-50%);
+    opacity: 0;
+    transform: scale(0);
+  }
+}
+@keyframes i-type {
+  from {
+    clip-path: inset(0 100% 0 0);
   }
   to {
-    transform: translateX(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+[dir="rtl"] .i-type {
+  animation-name: i-type-rtl;
+}
+@keyframes i-type-rtl {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
-@keyframes twinkle {
-  0%,
-  100% {
-    opacity: 0.15;
-    transform: scale(0.8);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.15);
-  }
-}
-
-@keyframes neon-pulse {
-  0%,
-  100% {
-    opacity: 0.85;
-    filter: brightness(1);
-  }
-  50% {
-    opacity: 1;
-    filter: brightness(1.25);
-  }
-}
-
-@keyframes crt-flicker {
-  0%,
-  19%,
-  21%,
-  100% {
-    opacity: 1;
-  }
-  20% {
-    opacity: 0.82;
-  }
-  55% {
-    opacity: 0.97;
-  }
-}
-
-@keyframes scanline-move {
-  0% {
-    background-position-y: 0;
-  }
-  100% {
-    background-position-y: 40px;
-  }
-}
-
-@keyframes blob-float {
-  0%,
-  100% {
-    transform: translate(0, 0);
-  }
-  50% {
-    transform: translate(14px, -20px);
-  }
-}
-
-@keyframes phone-float {
-  0%,
-  100% {
-    transform: translateY(-6px);
-  }
-  50% {
-    transform: translateY(6px);
-  }
-}
-
-/* Hero ambient particles — stardust motes that rise and fade in one
-   direction (not a round-trip drift), per-particle amount set via
-   --drift-x/--drift-y/--particle-peak-opacity custom properties so one
-   keyframe serves every particle instance. See HeroParticles.tsx. */
-@keyframes particle-drift {
-  0% {
-    transform: translate(0, 0);
-    opacity: 0;
-  }
-  15%,
-  80% {
-    opacity: var(--particle-peak-opacity, 0.6);
-  }
-  100% {
-    transform: translate(var(--drift-x, 6px), var(--drift-y, -32px));
-    opacity: 0;
-  }
-}
-
-/* Hero portrait underlight — slow, low-amplitude opacity breathing shared
-   by the three uplight layers (core/main/atmospheric, see HeroPortrait.tsx).
-   Each layer applies this with its own duration/delay so they never read as
-   one synchronized pulse. Deliberately opacity-only and subtle (0.85→1) —
-   this is meant to feel alive, not like an obvious animation. */
-@keyframes uplight-breathe {
-  0%,
-  100% {
-    opacity: 0.85;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* Hero background grid — barely-there opacity breathing, see Hero.tsx. */
-@keyframes grid-breathe {
-  0%,
-  100% {
-    opacity: 0.75;
-  }
-  50% {
-    opacity: 1;
-  }
-}
-
-/* Hero name shimmer — a bright band sweeping across the existing
-   white/lime name typography via animated background-position. Reduced
-   motion collapses it to a static gradient via the global rule below. See
-   Hero.tsx nameLine1Ref/nameLine2Ref. */
-@keyframes text-shimmer {
-  0% {
-    background-position: 0% 50%;
-  }
-  100% {
-    background-position: -200% 50%;
-  }
-}
-
-.text-shimmer {
-  background-image: linear-gradient(
-    110deg,
-    #f3f3ee 0%,
-    #f3f3ee 40%,
-    #d9ff3f 50%,
-    #f3f3ee 60%,
-    #f3f3ee 100%
-  );
-  background-size: 250% 100%;
-  animation: text-shimmer 6s linear infinite;
+html[data-booted] :is(.i-up, .i-fade, .i-draw, .i-pop, .i-type) {
+  animation: i-fade 0.4s ease-out both;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :is(.i-up, .i-fade, .i-draw, .i-pop, .i-type) {
+    animation: i-fade 0.4s ease-out both !important;
+  }
+  .ping,
+  .spec-table dd[data-accent]::before {
+    animation: none;
+  }
+  .stage__layer,
+  .callouts {
+    translate: none !important;
+  }
   *,
   *::before,
   *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }
