@@ -2959,3 +2959,97 @@ html[data-nav="back"]::view-transition-new(root) {
   font-family: var(--font-mono);
   color: var(--signal-ink);
 }
+
+/* pull to reboot (Home tab, phones) */
+.ptr,
+.reboot {
+  display: none;
+}
+@media (max-width: 767px) {
+  html[data-app][data-tab="home"] {
+    overscroll-behavior-y: contain;
+  }
+  html[data-app] .ptr {
+    position: fixed;
+    top: calc(var(--app-bar-h) + var(--safe-top) - 36px);
+    left: 50%;
+    z-index: 38;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 14px;
+    margin-left: -80px;
+    width: 160px;
+    justify-content: center;
+    border: 1px solid var(--ink);
+    border-radius: 999px;
+    background: var(--paper);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+  html[data-app] .reboot {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: grid;
+    align-content: center;
+    gap: 18px;
+    padding: 0 var(--page-pad);
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--font-mono);
+    animation: csheet-fade 0.2s;
+  }
+  .reboot__title {
+    margin: 0;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--signal);
+  }
+  .reboot__log {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+  }
+  .reboot__log li {
+    display: flex;
+    justify-content: space-between;
+    opacity: 0;
+    animation: reboot-line 0.2s forwards;
+  }
+  .reboot__log b {
+    font-weight: 500;
+    color: var(--signal);
+  }
+  .reboot__bar {
+    height: 3px;
+    background: var(--signal);
+    transform-origin: left;
+    animation: reboot-bar 1.15s var(--ease-draw) forwards;
+  }
+}
+@keyframes reboot-line {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes reboot-bar {
+  from {
+    scale: 0 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reboot__log li,
+  .reboot__bar {
+    animation: none;
+    opacity: 1;
+  }
+}

@@ -6,6 +6,7 @@ import type { SiteContent } from "@/content/content";
 import { tick } from "./haptics";
 import { ArrowIcon, tabIcons } from "./icons";
 import ShareButton from "./ShareButton";
+import PullToReboot from "./PullToReboot";
 
 /** Sections that don't exist yet, mapped to the tab that will hold them. */
 const FALLBACK: Record<string, string> = { reserve: "contact", changelog: "training", compare: "specs" };
@@ -177,6 +178,8 @@ export default function AppShell({ c }: { c: SiteContent }) {
           </a>
         ))}
       </nav>
+
+      <PullToReboot L={app.reboot} />
 
       <p className="app-toast" role="status" aria-live="polite" data-show={toast ? "" : undefined}>
         {toast}

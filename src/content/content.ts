@@ -640,6 +640,12 @@ export const content = {
       saveContact: "Save contact",
       saveContactNote: "Adds TH-01 to your phone's contacts (.vcf)",
     },
+    reboot: {
+      pull: "Pull to reboot",
+      release: "Release to reboot",
+      title: "Rebooting TH-01…",
+      log: ["Loading specs", "Calibrating optics", "Running field tests", "Ready to ship"],
+    },
     install: {
       title: "Install TH-01",
       note: "Keep it on your home screen, like an app",
