@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { links } from "@/content/content";
 import Header from "@/components/chrome/Header";
+import PwaRegister from "@/components/app/PwaRegister";
 import { dirOf, enabledLocales, getContent, isEnabledLocale } from "@/i18n/config";
 import "../globals.css";
 
@@ -39,6 +40,7 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
   const c = getContent(lang);
   return {
     metadataBase: new URL(links.site),
+    appleWebApp: { capable: true, title: c.identity.model, statusBarStyle: "default" },
     title: c.meta.title,
     description: c.meta.description,
     alternates: { canonical: `/${lang}` },
@@ -104,6 +106,7 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
             {children}
           </div>
         </div>
+        <PwaRegister />
       </body>
     </html>
   );

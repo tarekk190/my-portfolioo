@@ -2,6 +2,7 @@ import type { SiteContent } from "@/content/content";
 import { links } from "@/content/content";
 import { ArrowIcon } from "./icons";
 import ShareButton from "./ShareButton";
+import InstallButton from "./InstallButton";
 
 /**
  * Contact screen of the phone app. Desktop gets the full "Reserve a slot"
@@ -46,6 +47,7 @@ export default function ContactScreen({ c }: { c: SiteContent }) {
         <ShareButton label={app.share} text={app.shareText} copied={app.copied} className="btn btn--ghost" showLabel />
       </div>
       <p className="contact-app__note">{L.saveContactNote}</p>
+      <InstallButton L={app.install} />
     </section>
   );
 }

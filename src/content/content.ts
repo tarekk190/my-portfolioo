@@ -640,6 +640,13 @@ export const content = {
       saveContact: "Save contact",
       saveContactNote: "Adds TH-01 to your phone's contacts (.vcf)",
     },
+    install: {
+      title: "Install TH-01",
+      note: "Keep it on your home screen, like an app",
+      iosTitle: "Add TH-01 to your home screen",
+      iosSteps: ["Tap the Share button in Safari's toolbar.", "Choose “Add to Home Screen”.", "Tap “Add”. TH-01 opens full screen, like an app."],
+      close: "Close",
+    },
   },
 };
 
