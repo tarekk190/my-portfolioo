@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design kit, briefs and notes (local only)
+.design-kit/
+
+# logs
+*.log
