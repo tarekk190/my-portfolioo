@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import Header from "@/components/chrome/Header";
 import Hero from "@/components/hero/Hero";
 import Specs from "@/components/specs/Specs";
+import FieldTests from "@/components/fieldtests/FieldTests";
 import { getContent, isEnabledLocale } from "@/i18n/config";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
@@ -10,14 +10,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
   const c = getContent(lang);
 
   return (
-    <div className="th-page">
-      <div className="th-container">
-        <Header c={c} />
-        <main id="main">
-          <Hero c={c} />
-          <Specs c={c} />
-        </main>
-      </div>
-    </div>
+    <main id="main">
+      <Hero c={c} />
+      <Specs c={c} />
+      <FieldTests c={c} lang={lang} />
+    </main>
   );
 }

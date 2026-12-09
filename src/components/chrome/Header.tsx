@@ -1,14 +1,15 @@
+import Link from "next/link";
 import type { SiteContent } from "@/content/content";
 
-export default function Header({ c }: { c: SiteContent }) {
+export default function Header({ c, home }: { c: SiteContent; home: string }) {
   return (
     <header className="th-header">
-      <span className="th-header__brand">
+      <Link href={home} className="th-header__brand th-link">
         {c.identity.name} — Model {c.identity.model}
-      </span>
+      </Link>
       <nav aria-label="Primary" className="th-header__nav">
         {c.nav.map((item) => (
-          <a key={item.id} href={`#${item.id}`}>
+          <a key={item.id} href={`${home}#${item.id}`}>
             {item.label}
           </a>
         ))}

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Inter_Tight, Instrument_Serif, JetBrains_Mono } from "next/font/google";
 import { links } from "@/content/content";
+import Header from "@/components/chrome/Header";
 import { dirOf, enabledLocales, getContent, isEnabledLocale } from "@/i18n/config";
 import "../globals.css";
 
@@ -97,7 +98,12 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        {children}
+        <div className="th-page">
+          <div className="th-container">
+            <Header c={c} home={`/${lang}`} />
+            {children}
+          </div>
+        </div>
       </body>
     </html>
   );

@@ -17,11 +17,33 @@ export const links = {
   site: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
 } as const;
 
+export type FieldTest = {
+  id: string;
+  slug: string;
+  published: boolean;
+  name: string;
+  category: string;
+  summary: string;
+  highlights: string[];
+  environment: string;
+  client: string | null;
+  role: string;
+  stack: string[];
+  status: string;
+  stamp: "PASSED" | "IN PROGRESS";
+  live: string | null;
+  repo: string | null;
+  /** App store links for mobile apps. */
+  stores?: { appStore: string | null; googlePlay: string | null };
+  media: { hero: string | null; gallery: string[] };
+  caseStudy: { problem: string; decisions: string[]; result: string | null; next: string[] };
+};
+
 export const content = {
   meta: {
-    title: "Tarek Helal — Full-Stack Developer (TH-01)",
+    title: "Tarek Helal — Software Developer, Websites & Apps (TH-01)",
     description:
-      "Tarek Helal is a full-stack developer in Alexandria, Egypt, building fast, scalable web apps and platforms with React, Next.js, Node.js and MongoDB. Open to freelance projects and full-time roles.",
+      "Tarek Helal is a software developer in Alexandria, Egypt, building websites, web apps and mobile apps with React, Next.js, Flutter and Node.js. Open to freelance projects and full-time roles.",
   },
 
   identity: {
@@ -31,7 +53,7 @@ export const content = {
     city: "Alexandria",
     country: "Egypt",
     madeIn: "MADE IN ALEXANDRIA",
-    role: "Full-Stack Developer",
+    role: "Software Developer — Websites & Apps",
     rev: "Spec sheet · Rev. 2026",
   },
 
@@ -47,11 +69,11 @@ export const content = {
     serifLead: "The developer",
     serifItalic: "you've been waiting for.",
     description:
-      "Engineered to turn ideas into fast, scalable web apps — designed with taste, built end-to-end, shipped on time.",
+      "Engineered to turn ideas into fast, scalable websites and apps — designed with taste, built end-to-end, shipped on time.",
     specs: [
-      { label: "Class", value: "Full-Stack Developer" },
-      { label: "Output", value: "Websites · Web apps · Platforms" },
-      { label: "Runtime", value: "React · Next.js · Node.js · MongoDB" },
+      { label: "Class", value: "Software Developer" },
+      { label: "Output", value: "Websites · Web apps · Mobile apps" },
+      { label: "Runtime", value: "React · Next.js · Flutter · Node.js · MongoDB" },
       { label: "Availability", value: "Open to work", accent: true },
     ],
     primaryCta: "Reserve a slot",
@@ -61,7 +83,7 @@ export const content = {
       { id: "01", name: "PROCESSOR", text: "System architecture & clean logic" },
       { id: "02", name: "OPTICS", text: "Pixel-perfect eye for UI detail" },
       { id: "03", name: "CHASSIS", text: "Built for scale, clients & deadlines" },
-      { id: "04", name: "CORE", text: "</> powered. Ships full-stack web apps" },
+      { id: "04", name: "CORE", text: "</> powered. Ships websites & apps" },
     ],
     portraitAlt:
       "Tarek Helal, in a black blazer over a t-shirt printed with the </> code symbol",
@@ -91,6 +113,11 @@ export const content = {
         kit: ["Authentication & Authorization"],
       },
       {
+        name: "Mobile",
+        daily: ["Flutter", "Dart"],
+        kit: ["PWA"],
+      },
+      {
         name: "Data",
         daily: ["MongoDB", "Mongoose"],
         kit: ["Firebase / Firestore", "Supabase"],
@@ -99,6 +126,11 @@ export const content = {
         name: "Motion & UI",
         daily: ["GSAP", "Framer Motion", "Figma"],
         kit: ["Three.js"],
+      },
+      {
+        name: "AI integration",
+        daily: [],
+        kit: ["OpenAI API", "n8n"],
       },
       {
         name: "Tooling",
@@ -129,9 +161,51 @@ export const content = {
     ],
   },
 
+  fieldTestsSection: {
+    sheet: 3,
+    kicker: "Field test reports",
+    title: "Field tests",
+    lead: "Tested in the field,",
+    leadItalic: "not in a tutorial.",
+    labels: {
+      report: "Field test report",
+      environment: "Environment",
+      client: "Client",
+      role: "Role",
+      stack: "Stack",
+      status: "Status",
+      observations: "Observations",
+      result: "Result",
+      readReport: "Read the full report",
+      live: "Live",
+      repo: "Source",
+      privateRepo: "Private client",
+      mediaPending: "Image pending",
+      figure: "Fig.",
+      back: "All field tests",
+      next: "Next report",
+      previous: "Previous report",
+      pending: "Pending: to be documented",
+      nextTag: "Next revision",
+    },
+    caseSections: {
+      brief: "Brief",
+      role: "My role",
+      stack: "Stack",
+      shipped: "What shipped",
+      decisions: "Key decisions",
+      result: "Result",
+      screens: "Screens",
+      next: "What I'd do next",
+    },
+  },
+
   /**
-   * Field tests (projects). `published: false` keeps an entry out of the site.
+   * Field tests (projects). `published: false` keeps an entry off the site.
    * Facts merged from the v1 portfolio data (src/data/projects.ts) on 2026-12-09.
+   * `caseStudy.problem` is derived from the summary; everything marked TODO needs
+   * your real input (decisions, results, next steps). Empty TODO sections show a
+   * "pending" marker in `npm run dev` only and are hidden in production.
    */
   fieldTests: [
     {
@@ -155,12 +229,18 @@ export const content = {
       stack: ["Next.js", "Node.js", "TypeScript", "Firebase"],
       status: "LIVE",
       stamp: "PASSED",
-      result: "TODO: add a real result (users, teachers, exams taken…)",
       live: "https://makbih-elmo3almen.vercel.app/",
       repo: null, // private client
       media: {
         hero: "/projects/ft-001/hero.webp",
         gallery: ["/projects/ft-001/exams.webp", "/projects/ft-001/classrooms.webp", "/projects/ft-001/signup.webp"],
+      },
+      caseStudy: {
+        problem:
+          "A client in Saudi Arabia needed one Arabic-first place where teachers and students could run mock exams, share worksheets and study resources, and manage classrooms across every grade level.",
+        decisions: [], // TODO: 2–4 key technical/product decisions and why
+        result: null, // TODO: a real result (users, teachers, exams taken, delivery time…)
+        next: [], // TODO: 2–3 things you'd do next
       },
     },
     {
@@ -175,13 +255,19 @@ export const content = {
       environment: "Web",
       client: null,
       role: "Collaborative Developer",
-      stack: ["TODO: stack"],
+      stack: [], // TODO: stack
       status: "IN ACTIVE DEVELOPMENT",
       stamp: "IN PROGRESS",
-      result: "In active development.",
       live: null,
       repo: null,
       media: { hero: null, gallery: [] }, // TODO: add /projects/ft-002/hero.webp
+      caseStudy: {
+        problem:
+          "Bring tasks, priorities, goals, habits and calendar together in a single AI-powered platform.",
+        decisions: [], // TODO
+        result: null, // in active development
+        next: [], // TODO
+      },
     },
     {
       id: "FT-003",
@@ -204,22 +290,67 @@ export const content = {
       stack: ["Next.js", "TypeScript", "Node.js", "Express", "MongoDB"],
       status: "LIVE DEMO",
       stamp: "PASSED",
-      result: "TODO: add a real result",
       live: "https://next-e-commerce-blond.vercel.app/en",
       repo: null, // TODO_LINK: GitHub repo, if public
       media: {
         hero: "/projects/ft-003/hero.webp",
         gallery: ["/projects/ft-003/products.webp", "/projects/ft-003/category.webp", "/projects/ft-003/cart.webp"],
       },
+      caseStudy: {
+        problem:
+          "Build a complete multi-category storefront end to end (catalog, filtering, cart and checkout flows, accounts and REST APIs) and ship it in two languages.",
+        decisions: [], // TODO
+        result: null, // TODO
+        next: [], // TODO
+      },
     },
     {
       id: "FT-004",
+      slug: "px-league",
+      published: false, // TODO: publish once the fields below are filled
+      name: "px-league",
+      category: "Mobile app", // TODO
+      summary: "", // TODO: one-line description
+      highlights: [],
+      environment: "iOS · Android", // confirmed: on both stores
+      client: null,
+      role: "", // TODO
+      stack: [], // TODO: e.g. Flutter, Dart, Firebase — only what you used
+      status: "LIVE", // on both stores
+      stamp: "PASSED",
+      live: null,
+      repo: null, // TODO_LINK: source repo, if public
+      stores: { appStore: null, googlePlay: null }, // TODO_LINK ×2
+      media: { hero: null, gallery: [] }, // TODO: /projects/ft-004/hero.webp
+      caseStudy: { problem: "", decisions: [], result: null, next: [] },
+    },
+    {
+      id: "FT-005",
+      slug: "arena-live",
+      published: false, // TODO: publish once the fields below are filled
+      name: "arena-live",
+      category: "Mobile app", // TODO
+      summary: "", // TODO: one-line description
+      highlights: [],
+      environment: "iOS · Android", // confirmed: on both stores
+      client: null,
+      role: "", // TODO
+      stack: [], // TODO
+      status: "LIVE",
+      stamp: "PASSED",
+      live: null,
+      repo: null,
+      stores: { appStore: null, googlePlay: null }, // TODO_LINK ×2
+      media: { hero: null, gallery: [] }, // TODO: /projects/ft-005/hero.webp
+      caseStudy: { problem: "", decisions: [], result: null, next: [] },
+    },
+    {
+      id: "FT-006",
       slug: "iphone-store",
       published: false, // kept for later — decide whether to publish
       name: "iPhone Store Interface",
       category: "Immersive 3D commerce",
-      summary:
-        "An immersive product showcase blending GSAP choreography with Three.js visuals.",
+      summary: "An immersive product showcase blending GSAP choreography with Three.js visuals.",
       highlights: [],
       environment: "Web",
       client: null,
@@ -227,15 +358,35 @@ export const content = {
       stack: ["React.js", "GSAP", "Three.js"],
       status: "LIVE DEMO",
       stamp: "PASSED",
-      result: "TODO: add a real result",
       live: "https://iphone-store-tau.vercel.app/",
       repo: null,
       media: {
-        hero: "/projects/ft-004/hero.webp",
-        gallery: ["/projects/ft-004/screen-2.webp", "/projects/ft-004/screen-3.webp", "/projects/ft-004/screen-4.webp"],
+        hero: "/projects/ft-006/hero.webp",
+        gallery: ["/projects/ft-006/screen-2.webp", "/projects/ft-006/screen-3.webp", "/projects/ft-006/screen-4.webp"],
       },
+      caseStudy: { problem: "", decisions: [], result: null, next: [] },
     },
-  ],
+    {
+      id: "FT-007",
+      slug: "admin-dashboard",
+      published: false, // kept unpublished (no link or screenshots yet)
+      name: "Admin Dashboard",
+      category: "Data & operations",
+      summary:
+        "A scalable admin interface with dynamic charts, tables and theming, built to manage complex operational data.",
+      highlights: [],
+      environment: "Web",
+      client: null,
+      role: "Frontend Developer",
+      stack: ["React.js", "Material UI"],
+      status: "ARCHIVED",
+      stamp: "PASSED",
+      live: null,
+      repo: null,
+      media: { hero: null, gallery: [] },
+      caseStudy: { problem: "", decisions: [], result: null, next: [] },
+    },
+  ] satisfies FieldTest[] as FieldTest[],
 
   changelog: [
     {

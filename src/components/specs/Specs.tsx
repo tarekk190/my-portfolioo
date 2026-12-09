@@ -61,12 +61,19 @@ export default function Specs({ c }: { c: SiteContent }) {
                   </span>
                   {g.name}
                 </th>
-                <td data-label={specs.columns.daily}>
-                  <ul className="spec-list spec-list--daily">
-                    {g.daily.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                <td data-label={g.daily.length ? specs.columns.daily : undefined}>
+                  {g.daily.length > 0 ? (
+                    <ul className="spec-list spec-list--daily">
+                      {g.daily.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <span className="spec-sheet__na">
+                      <span aria-hidden="true">—</span>
+                      <span className="sr-only">None</span>
+                    </span>
+                  )}
                 </td>
                 <td data-label={g.kit.length ? specs.columns.kit : undefined}>
                   {g.kit.length > 0 ? (

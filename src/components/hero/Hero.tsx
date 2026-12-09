@@ -16,7 +16,7 @@ export default function Hero({ c }: { c: SiteContent }) {
         </p>
         <h1 id="hero-title" className="hero__title i-up" style={d(0.06)}>
           <span className="sr-only">
-            {identity.name}, {identity.role} —{" "}
+            {identity.name}, {identity.role}:{" "}
           </span>
           {identity.model}
         </h1>
